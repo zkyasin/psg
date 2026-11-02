@@ -158,10 +158,11 @@ function setupRenderer() {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.toneMappingExposure = 1.02;
+  renderer.toneMappingExposure = 1.04;
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xd6cdbd, 1.25));
-  const sun = new THREE.DirectionalLight(0xfff3df, 2.2);
+  // Lumière de stade : ciel blanc, rebond sombre et vert, projecteur franc (ombres plus marquées).
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x1d3a2a, 1.05));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.75);
   sun.position.set(-36, 82, 34);
   sun.castShadow = true;
   sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
@@ -434,7 +435,7 @@ function loadScene(i) {
       sg.add(dots);
       S.carry = dots;
     } else S.carry = null;
-    const out = Wd.arcMesh(Wd.passCurve(from, s.ball_out.to, 0.9), { color: 0x343a48, radius: 0.085, opacity: 0.75 });
+    const out = Wd.arcMesh(Wd.passCurve(from, s.ball_out.to, 0.9), { color: Wd.C.ink, radius: 0.09, opacity: 0.8 });
     out.userData.setProgress(0);
     own(out);
     sg.add(out);
@@ -530,11 +531,11 @@ function buildGhost(s) {
   }
   if (t.ball_out_aligned) {
     const curve = Wd.passCurve(t.ball_out_aligned.from, t.ball_out_aligned.to, 0.9);
-    const dots = Wd.dottedCurve(curve, { color: 0x5671a6, opacity: 0.95, spacing: 0.8, size: 0.15, arrow: true });
+    const dots = Wd.dottedCurve(curve, { color: Wd.C.ghost, opacity: 0.95, spacing: 0.8, size: 0.16, arrow: true });
     own(dots);
     g.add(dots);
   }
-  const ring = Wd.dashedRing(1.95, 0x5671a6, 0.8, 26, 0.18);
+  const ring = Wd.dashedRing(1.95, Wd.C.ghost, 0.9, 26, 0.18);
   const w = Wd.toWorld(s.receiver.x, s.receiver.y);
   ring.position.x = w.x;
   ring.position.z = w.z;
@@ -614,7 +615,7 @@ function updateLanes() {
 
 function renderChip() {
   const s = state.s;
-  dom.chip.innerHTML = `<b>studio j1</b> ${s.receiver.name} · ${s.match.label} · ${dateFr(s.match.date)} · ${clock(s)}`;
+  dom.chip.innerHTML = `<b>Studio J+1</b> ${s.receiver.name} · ${s.match.label} · ${dateFr(s.match.date)} · ${clock(s)}`;
 }
 
 function renderPicker() {

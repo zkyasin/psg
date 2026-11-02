@@ -13,6 +13,12 @@ const $ = (id) => document.getElementById(id);
 // Scène de la maquette dans l'ouverture : « Oser vers l'avant », 25'38, fantôme de Pedri.
 const STAGE_URL = 'maquette.html?event=2a4e1043&ghost=1&embed';
 const BAR_PROS = ['Vitinha', 'Pedri', 'Sergio Busquets', 'Marco Verratti'];
+const ROLES = {
+  'Center Defensive Midfield': 'sentinelle',
+  'Right Center Midfield': 'relayeur droit',
+  'Left Center Midfield': 'relayeur gauche',
+  'Center Midfield': 'milieu axial',
+};
 
 async function load(path) {
   const res = await fetch(path);
@@ -41,14 +47,27 @@ function nearestOpponent(scene) {
 function renderHero(n) {
   const set = (key, text) => document.querySelectorAll(`[data-n="${key}"]`).forEach((el) => { el.textContent = text; });
   set('age', n.player.age_at_match.years);
-  set('match-label', n.match.match.label);
-  set('match-date', dateFr(n.match.match.date));
+  const [, home, scoreHome, scoreAway, away] = n.match.match.label.match(/^(.+?) (\d+)-(\d+) (.+)$/) ?? [];
+  set('team-home', home ?? '');
+  set('team-away', away ?? '');
+  set('score-home', scoreHome ?? '');
+  set('score-away', scoreAway ?? '');
+  set('competition', n.match.match.competition ?? '');
+  set('match-date', new Date(`${n.match.match.date}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }));
+  set('role', ROLES[n.match.roles[0]] ?? n.match.roles[0]);
+  set('minutes', nf0.format(n.match.minutes));
   set('actions', nf0.format(n.match.actions));
   set('library', nf0.format(n.library.situations));
   set('speed', `${nf1.format(n.search.ms_per_query / 1000)} s`);
   set('xml', nf0.format(n.files.xml_match.instances));
 
+  $('hero-play').addEventListener('click', (ev) => {
+    ev.preventDefault();
+    $('showcase').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('showcase-play').click();
+  });
   $('showcase-play').addEventListener('click', () => {
+    if ($('showcase').classList.contains('live')) return;
     const frame = document.createElement('iframe');
     frame.src = STAGE_URL;
     frame.title = 'Maquette 3D Et si… ?';
@@ -146,11 +165,15 @@ function renderSession(session, scenes, numbers) {
 
     if (step.kind === 'question') {
       const link = theme.key === 'oser_vers_l_avant'
-        ? '<a href="#showcase" data-play>Essaie dans la maquette 3D ↑</a>' : '';
+        ? '<a class="btn" href="#showcase" data-play>Essaie dans la maquette 3D</a>' : '';
       $('pitch').innerHTML = `<div class="question"><small>La question pour toi</small><p>${theme.question}</p>${link}</div>`;
       $('session-text').innerHTML = `${head}<div class="step"><p class="model">À la fin de chaque thème, une question ouverte :
         le joueur explique ce qu'il a vu, avant qu'on lui montre.</p></div>`;
-      $('pitch').querySelector('[data-play]')?.addEventListener('click', () => $('showcase-play').click());
+      $('pitch').querySelector('[data-play]')?.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        $('showcase').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        $('showcase-play').click();
+      });
       return;
     }
     const scene = byId.get(step.step.scene);
@@ -173,7 +196,7 @@ function renderBars(numbers) {
       .map((p) => ({ label: p.name, r: p, cls: '' })),
   ];
   const max = 60;
-  $('bars-title').textContent = "Quand une ligne vers l'avant est ouverte, part des fois où le milieu joue vers l'avant";
+  $('bars-title').textContent = "Ligne vers l'avant ouverte : part des fois où il la joue";
   $('bars').innerHTML = rows.map(({ label, r, cls }) => `
     <div class="bar ${cls}">
       <span>${label}</span>
@@ -195,7 +218,7 @@ function renderEngine(numbers) {
     ['Situations', `${nf0.format(lib.situations)} réceptions de ${lib.players.length} milieux pros, et les ${s.queries} de Warren.`],
     ['Moteur', 'Codage par objectif, recherche de jumeaux, modèle de lignes de passe.'],
     ['Livrables', 'XML Sportscode, séance, fiche J+1, maquette 3D.'],
-  ].map(([b, t]) => `<li><b>${b}</b><span>${t}</span></li>`).join('');
+  ].map(([b, t], i) => `<li><span class="n">0${i + 1}</span><b>${b}</b><span>${t}</span></li>`).join('');
 
   $('facts').innerHTML = [
     [`${nf1.format(s.extract_seconds)} s`, 'extraction de toutes les situations'],
@@ -218,7 +241,7 @@ function renderEngine(numbers) {
   const files = [numbers.files.xml_match, numbers.files.xml_next_match];
   $('downloads').innerHTML = files.map((f) => {
     const name = f.path.split('/').pop();
-    return `<a class="btn ghost" href="data/sportscode/${name}" download>XML · ${name.replace(/^WZE_|\.xml$/g, '').replace(/_/g, ' ')}</a>`;
+    return `<a class="btn blue" href="data/sportscode/${name}" download>XML · ${name.replace(/^WZE_|\.xml$/g, '').replace(/_/g, ' ')}</a>`;
   }).join('');
 
   $('attribution').textContent = `${numbers.attribution}. Positions issues des photos 360, joueurs filmés uniquement.`;

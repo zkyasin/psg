@@ -1,0 +1,77 @@
+/* Thème commun aux pages : esprit « site de club ».
+   Bleu nuit et rouge, titres en capitales italiques très grasses, cartes à coin coupé.
+   Polices libres (Google Fonts) : Barlow Semi Condensed pour les titres, Barlow pour le texte. */
+
+:root {
+  --night: #0a1730;     /* fonds sombres */
+  --night-2: #12254a;   /* surfaces sur fond sombre */
+  --blue: #004170;      /* bleu principal */
+  --blue-2: #1d4f91;    /* bleu secondaire, repères */
+  --red: #da291c;       /* rouge d'accent */
+  --white: #ffffff;
+  --paper: #f2f4f7;     /* fonds clairs */
+  --card: #ffffff;
+  --line: #dbe1ea;
+  --ink: #0a1730;       /* texte sur fond clair */
+  --ink-2: #33415c;
+  --muted: #6b7a93;
+  --on-dark: rgba(255, 255, 255, .78);
+  --on-dark-muted: rgba(255, 255, 255, .55);
+  --grass: #1f5d3a;
+  --head: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
+  --body: Barlow, 'Helvetica Neue', Arial, sans-serif;
+  --cut: 16px;
+}
+
+/* Titres « club » : capitales italiques très grasses. */
+.display {
+  font-family: var(--head);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -.005em;
+  line-height: .95;
+}
+
+/* Étiquette encadrée, comme les catégories des cartes de match. */
+.tag {
+  display: inline-block;
+  padding: 2px 6px 1px;
+  font: 700 11px/1.3 var(--body);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+
+.tag.red { color: var(--red); }
+
+/* Boutons : rectangles pleins, texte en capitales italiques, chevron. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px 11px;
+  font-family: var(--head);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--white);
+  background: var(--red);
+  border: 0;
+  cursor: pointer;
+}
+
+.btn::after { content: '›'; font-size: 22px; line-height: 0; }
+.btn:hover { filter: brightness(1.08); }
+.btn.blue { background: var(--blue); }
+.btn.line { color: inherit; background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
+.btn.no-chevron::after { content: none; }
+
+/* Coin coupé en bas à droite, la signature des cartes. */
+.cut {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+}

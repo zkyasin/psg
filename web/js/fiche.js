@@ -70,6 +70,12 @@ async function main() {
   const short = (label) => label.replace(/ \d+-\d+ /, '–');
 
   document.getElementById('name').textContent = player.short;
+  const [, home, sh, sa, away] = m.match.label.match(/^(.+?) (\d+)-(\d+) (.+)$/) ?? [];
+  if (home) {
+    document.getElementById('score').innerHTML = `<span class="comp">${m.match.competition ?? ''}</span>
+      <div class="row"><b class="display">${home}</b><b class="display">${sh}</b></div>
+      <div class="row"><b class="display">${away}</b><b class="display">${sa}</b></div>`;
+  }
   document.title = `Fiche J+1 · ${player.short} · ${m.match.label}`;
   const role = ROLES[m.roles[0]] ?? m.roles[0];
   document.getElementById('meta').textContent =

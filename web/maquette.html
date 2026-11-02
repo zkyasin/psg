@@ -8,7 +8,8 @@
   <meta name="description" content="Maquette 3D : on déplace Warren Zaïre-Emery de quelques mètres et les lignes de passe vers l'avant se recalculent, à partir des positions réelles StatsBomb 360.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/maquette.css">
   <script type="importmap">
   {
@@ -21,6 +22,11 @@
 </head>
 <body>
   <main class="wrap">
+    <header class="topbar">
+      <a class="back" href="./">‹ Studio <b>J+1</b></a>
+      <span class="tag">Maquette 3D · Et si… ?</span>
+    </header>
+
     <section class="sheet" aria-label="Maquette Et si… ?">
       <div class="viewport" id="viewport" tabindex="0" aria-label="Maquette 3D. Flèches du clavier : déplacer Warren.">
         <canvas id="scene"></canvas>
@@ -32,9 +38,9 @@
       </div>
 
       <aside class="panel" id="panel">
-        <div class="tags"><span>three.js</span><span>StatsBomb 360</span></div>
-        <div class="no">No. 03</div>
-        <h1>Le placement</h1>
+        <div class="tags"><span class="tag">three.js</span><span class="tag">StatsBomb 360</span></div>
+        <div class="no">03 · Et si… ?</div>
+        <h1 class="display">Le placement</h1>
         <p class="sub">avant de recevoir</p>
 
         <div class="metric building" id="metric">
@@ -66,11 +72,14 @@
     </section>
 
     <p class="caption" aria-live="polite"><span class="num" id="cap-num">01</span><span id="cap-text">La photo.</span></p>
-    <p class="credit"><img src="img/statsbomb-logo.png" alt="StatsBomb" style="height:14px;width:auto;vertical-align:-2px;margin-right:8px">Données : StatsBomb Open Data (Hudl). Seuls les joueurs visibles à l'image sont connus ; le flou et le gazon grisé marquent ce que la caméra ne voyait pas.</p>
+    <p class="credit"><span class="sb-pill"><img src="img/statsbomb-logo.png" alt="StatsBomb"></span>Données : StatsBomb Open Data (Hudl). Seuls les joueurs visibles à l'image sont connus ; le flou et le gazon grisé marquent ce que la caméra ne voyait pas.</p>
   </main>
   <script>
     // Intégration dans la page d'accueil : mode sans marges, et hauteur envoyée à la page parente.
-    if (new URLSearchParams(location.search).has('embed')) document.body.classList.add('embed');
+    if (new URLSearchParams(location.search).has('embed')) {
+      document.documentElement.classList.add('embed');
+      document.body.classList.add('embed');
+    }
     if (window.parent !== window) {
       const post = () => window.parent.postMessage({ type: 'studio-j1-height', height: document.documentElement.scrollHeight }, '*');
       new ResizeObserver(post).observe(document.body);

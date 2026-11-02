@@ -123,4 +123,4 @@ web/           la page : accueil, séance, maquette 3D, fiche J+1 (voir web/READ
   dépôt public.
 - **Rendu 3D.** three.js (licence MIT). Le rendu « maquette » s'inspire du projet open source Factory de
   Konstantin Saifoulline (licence MIT), sans en reprendre le code.
-- **Polices.** EB Garamond et Inter (Google Fonts).
+- **Polices.** Barlow et Barlow Semi Condensed (Google Fonts).

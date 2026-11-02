@@ -87,4 +87,4 @@ node --test web/tests/
 - Données : StatsBomb Open Data (Hudl StatsBomb), avec leur logo comme demandé par leur licence.
 - Inspiration du rendu « maquette » : le projet open source Factory (Konstantin Saifoulline, licence MIT). Aucun code n'en est repris.
 - Rendu : three.js (licence MIT), chargé depuis jsDelivr.
-- Polices : EB Garamond et Inter (Google Fonts).
+- Polices : Barlow et Barlow Semi Condensed (Google Fonts).

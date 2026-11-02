@@ -5,14 +5,14 @@ const L = 105;
 const W = 68;
 
 const C = {
-  grass: '#2e6a46',
-  stripe: '#33704b',
+  grass: '#226b42',
+  stripe: '#277348',
   line: 'rgba(255,255,255,0.82)',
-  mate: '#1d2b4f',
+  mate: '#0d2a5c',
   opp: '#f1c232',
   oppStroke: '#5a4a10',
   keeper: '#ece6d6',
-  ghost: '#a9bde3',
+  ghost: '#9ec1ff',
   choice: '#ffffff',
   view: 'rgba(255,255,255,0.075)',
 };

@@ -11,27 +11,27 @@ export const M = 6; // marge de pelouse autour des lignes
 export const FIG = 2.0; // figurines agrandies pour la lisibilité (les distances restent réelles)
 
 export const C = {
-  bg: 0xe9e7e1,
-  grassA: '#aacb8c',
-  grassB: '#9fc180',
-  soil: 0x8f7d63,
-  plinth: 0xf2efe9,
-  table: 0xe4e1da,
-  board: 0xeceae5,
-  boardTop: 0xd9d5cd,
-  ink: 0x1f2430,
+  bg: 0x0a1730, // nuit : fond et brouillard
+  grassA: '#2f8a4c',
+  grassB: '#287a42',
+  soil: 0x153522,
+  plinth: 0x13264a, // socle bleu nuit
+  table: 0x0b1934,
+  board: 0x10254d, // panneaux autour du terrain
+  boardTop: 0xda291c, // liseré rouge
+  ink: 0x0a1730, // traits des actions réelles
   white: 0xffffff,
-  red: 0xd0452f,
-  gold: 0xffc65c,
-  ghost: 0x8ea3c7,
-  ghostOpp: 0xaab0bb,
+  red: 0xda291c,
+  gold: 0xffc23d,
+  ghost: 0x9cc3ff,
+  ghostOpp: 0xd3dae6,
 };
 
 const KITS = {
-  psg: { shirt: 0x1d2b4f, shorts: 0x18223d, socks: 0x1d2b4f, band: 0xd33a2c },
-  opp: { shirt: 0xf1c232, shorts: 0x1f7a4a, socks: 0xf1c232, band: 0x1f7a4a },
-  keeperOwn: { shirt: 0x3aa597, shorts: 0x23313f, socks: 0x3aa597, band: 0x23313f },
-  keeperOpp: { shirt: 0x8e6cc6, shorts: 0x3a2e5a, socks: 0x8e6cc6, band: 0x3a2e5a },
+  psg: { shirt: 0x16306a, shorts: 0x0b1a3a, socks: 0x16306a, band: 0xda291c },
+  opp: { shirt: 0xf5c518, shorts: 0x0f7a3d, socks: 0xf5c518, band: 0x0f7a3d },
+  keeperOwn: { shirt: 0x22b3a3, shorts: 0x0b1a3a, socks: 0x22b3a3, band: 0x0b1a3a },
+  keeperOpp: { shirt: 0x8e6cc6, shorts: 0x2d2350, socks: 0x8e6cc6, band: 0x2d2350 },
 };
 
 export function toWorld(x, y, h = 0) {
@@ -66,13 +66,13 @@ function pitchCanvas(pxPerM) {
   let seed = 7;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   for (let k = 0; k < (cw * ch) / 90; k++) {
-    g.fillStyle = rnd() < 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(40,70,20,0.06)';
+    g.fillStyle = rnd() < 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(10,40,15,0.07)';
     g.fillRect(rnd() * cw, rnd() * ch, 1.4, 1.4);
   }
 
   // Lignes.
-  g.strokeStyle = 'rgba(255,255,255,0.93)';
-  g.lineWidth = Math.max(1.5, 0.14 * pxPerM);
+  g.strokeStyle = 'rgba(255,255,255,0.98)';
+  g.lineWidth = Math.max(1.6, 0.16 * pxPerM);
   g.lineJoin = 'round';
   const line = (x1, y1, x2, y2) => {
     g.beginPath();
@@ -89,7 +89,7 @@ function pitchCanvas(pxPerM) {
   const dot = (x, y, r) => {
     g.beginPath();
     g.arc(P(x), P(y), r * pxPerM, 0, Math.PI * 2);
-    g.fillStyle = 'rgba(255,255,255,0.93)';
+    g.fillStyle = 'rgba(255,255,255,0.98)';
     g.fill();
   };
   rect(0, 0, L, W);
@@ -205,15 +205,15 @@ export function solidTexture() {
 }
 
 export function chevronTexture() {
-  // Tapis blanc avec chevrons encre : la meilleure option « défile » vers le partenaire.
+  // Tapis blanc avec chevrons rouges : la meilleure option « défile » vers le partenaire.
   const cnv = document.createElement('canvas');
   cnv.width = 96;
   cnv.height = 48;
   const g = cnv.getContext('2d');
   g.fillStyle = '#ffffff';
   g.fillRect(0, 0, 96, 48);
-  g.strokeStyle = '#1f2430';
-  g.lineWidth = 7;
+  g.strokeStyle = '#da291c';
+  g.lineWidth = 9;
   g.lineCap = 'round';
   g.lineJoin = 'round';
   g.beginPath();
@@ -348,7 +348,7 @@ function cornerFlag(x, y) {
   g.add(pole);
   const flag = new THREE.Mesh(
     new THREE.PlaneGeometry(0.6, 0.42),
-    new THREE.MeshStandardMaterial({ color: 0xe2583e, side: THREE.DoubleSide, roughness: 0.8 }),
+    new THREE.MeshStandardMaterial({ color: C.red, side: THREE.DoubleSide, roughness: 0.8 }),
   );
   flag.position.copy(toWorld(x, y, 1.48)).add(new THREE.Vector3(0.3, 0, 0));
   flag.castShadow = true;
@@ -415,12 +415,12 @@ export function kitFor(p) {
 export function figurine(kit) {
   const g = new THREE.Group();
   const parts = [
-    [GEO.base, mat(0xeeebe5, { roughness: 0.5 })],
+    [GEO.base, mat(0xf2f4f7, { roughness: 0.45 })],
     [GEO.legs, mat(kit.socks)],
     [GEO.shorts, mat(kit.shorts)],
     [GEO.torso, mat(kit.shirt)],
     [GEO.band, mat(kit.band, { side: THREE.DoubleSide })],
-    [GEO.head, mat(0xded7cc, { roughness: 0.55 })],
+    [GEO.head, mat(0xe3d9cc, { roughness: 0.55 })],
   ];
   for (const [geo, m] of parts) {
     const mesh = new THREE.Mesh(geo, m);
@@ -433,8 +433,8 @@ export function figurine(kit) {
 }
 
 const ghostMats = {
-  mate: new THREE.MeshStandardMaterial({ color: 0x7f9bd0, transparent: true, opacity: 0.5, roughness: 0.6, depthWrite: false }),
-  opp: new THREE.MeshStandardMaterial({ color: 0xb8bcc6, transparent: true, opacity: 0.42, roughness: 0.6, depthWrite: false }),
+  mate: new THREE.MeshStandardMaterial({ color: C.ghost, transparent: true, opacity: 0.5, roughness: 0.6, depthWrite: false }),
+  opp: new THREE.MeshStandardMaterial({ color: C.ghostOpp, transparent: true, opacity: 0.36, roughness: 0.6, depthWrite: false }),
 };
 
 export function ghostFigurine(isMate) {
@@ -610,11 +610,11 @@ export function zoneTexture(zone, max) {
     const px = c.i + n;
     const py = c.j + n;
     const o = (py * size + px) * 4;
-    // Rampe or pâle -> or chaud.
+    // Rampe or pâle -> ambre, opaque : lisible sur la pelouse verte.
     img.data[o] = 255;
-    img.data[o + 1] = Math.round(228 - 40 * k);
-    img.data[o + 2] = Math.round(150 - 90 * k);
-    img.data[o + 3] = Math.round(40 + 180 * k);
+    img.data[o + 1] = Math.round(222 - 52 * k);
+    img.data[o + 2] = Math.round(110 - 90 * k);
+    img.data[o + 3] = Math.round(70 + 165 * k);
   }
   s.putImageData(img, 0, 0);
   const res = 256;
@@ -647,8 +647,7 @@ export function zoneMesh(zone, max) {
       map: zoneTexture(zone, max),
       transparent: true,
       depthWrite: false,
-      opacity: 0.9,
-      blending: THREE.AdditiveBlending,
+      opacity: 0.82,
     }),
   );
   m.position.copy(toWorld(zone.center[0], zone.center[1], 0.03));

@@ -7,22 +7,27 @@
   <title>Fiche J+1</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/fiche.css">
 </head>
 <body>
   <nav class="bar no-print">
-    <a href="./">← Studio J+1</a>
-    <button id="print" type="button">Imprimer / PDF</button>
+    <a class="display" href="./">‹ Studio J+1</a>
+    <button class="btn" id="print" type="button">Imprimer / PDF</button>
   </nav>
 
   <main class="sheet" id="sheet">
     <header class="head">
-      <div class="kicker">Fiche J+1 · individualisation</div>
-      <div class="tags">● StatsBomb 360</div>
-      <h1 id="name"></h1>
-      <p class="meta" id="meta"></p>
+      <div>
+        <span class="tag">Fiche J+1 · individualisation</span>
+        <h1 class="display" id="name"></h1>
+        <p class="meta" id="meta"></p>
+      </div>
+      <div class="score cut" id="score"></div>
     </header>
+
+    <div class="content">
 
     <section class="block">
       <h2>Ce que tu as bien fait</h2>
@@ -31,7 +36,7 @@
 
     <section class="block objective">
       <h2>Ton objectif de la semaine</h2>
-      <div class="obj-title">Oser vers l'avant</div>
+      <div class="obj-title display">Oser vers l'avant</div>
       <p class="obj-line">Quand un partenaire est libre devant toi avec une ligne dégagée, joue-le.</p>
       <div class="kpi">
         <div class="kpi-label" id="kpi-label"></div>
@@ -57,6 +62,8 @@
         <li>Où te places-tu pour avoir deux lignes de passe vers l'avant ?</li>
       </ol>
     </section>
+
+    </div>
 
     <footer class="foot"><img class="sb-logo" src="img/statsbomb-logo.png" alt="StatsBomb" width="100" height="16"><span id="foot"></span></footer>
   </main>
