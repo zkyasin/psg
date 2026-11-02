@@ -1,0 +1,11 @@
+# Données brutes StatsBomb (téléchargées par scripts/download_data.py, jamais versionnées)
+/data/
+
+# Fichiers lourds ou temporaires
+out/cache/
+*.part
+
+# Python / système
+__pycache__/
+*.pyc
+.DS_Store

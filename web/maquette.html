@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Et si… ? · Le placement</title>
+  <meta name="description" content="Maquette 3D : on déplace Warren Zaïre-Emery de quelques mètres et les lignes de passe vers l'avant se recalculent, à partir des positions réelles StatsBomb 360.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/maquette.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="wrap">
+    <section class="sheet" aria-label="Maquette Et si… ?">
+      <div class="viewport" id="viewport" tabindex="0" aria-label="Maquette 3D. Flèches du clavier : déplacer Warren.">
+        <canvas id="scene"></canvas>
+        <img id="poster" class="poster" src="img/poster.png" alt="Maquette 3D de la réception de Warren Zaïre-Emery, PSG 4-2 Nantes, avec les lignes de passe vers l'avant.">
+        <div class="chip-cmd" id="chip-cmd"><b>studio j1</b> Warren Zaïre-Emery · PSG 4-2 Nantes</div>
+        <div class="scene-picker" id="scene-picker" aria-label="Réceptions"></div>
+        <div class="warren-label" id="warren-label">Warren</div>
+        <div class="drag-hint" id="drag-hint">Faites-le glisser</div>
+      </div>
+
+      <aside class="panel" id="panel">
+        <div class="tags"><span>three.js</span><span>StatsBomb 360</span></div>
+        <div class="no">No. 03</div>
+        <h1>Le placement</h1>
+        <p class="sub">avant de recevoir</p>
+
+        <div class="metric building" id="metric">
+          <div class="label" id="m-label">Mise en place · <b>positions StatsBomb 360</b></div>
+          <div class="big"><span class="value" id="m-value">0</span><em id="m-suffix">joueurs visibles</em></div>
+          <div class="bar"><i id="m-fill"></i><s id="m-tick"></s></div>
+          <div class="facts" id="m-facts">&nbsp;</div>
+        </div>
+
+        <div class="key">
+          <div class="label">Option clé</div>
+          <div class="option" id="m-option">—</div>
+        </div>
+
+        <div class="drag">
+          <div class="row"><span>Faites glisser Warren, ou touchez le terrain</span><b id="m-offset">Décalage 0,0 m</b></div>
+          <button type="button" class="reset" id="btn-reset" disabled>Revenir à la position réelle</button>
+        </div>
+
+        <div class="toggles" role="group" aria-label="Affichage">
+          <button type="button" class="tg" id="tg-ghost" aria-pressed="false"><span class="sw"></span>Fantôme du pro</button>
+          <button type="button" class="tg" id="tg-zone" aria-pressed="false"><span class="sw"></span>Zone idéale</button>
+          <button type="button" class="tg" id="tg-top" aria-pressed="false"><span class="sw"></span>Vue tactique</button>
+        </div>
+        <p class="ghost-info" id="ghost-info" hidden></p>
+
+        <p class="note">Positions réelles au moment de la réception (StatsBomb 360). Quand Warren bouge, tout le reste est figé. Modèle : temps d'interception, passes au sol.</p>
+      </aside>
+    </section>
+
+    <p class="caption" aria-live="polite"><span class="num" id="cap-num">01</span><span id="cap-text">La photo.</span></p>
+    <p class="credit"><img src="img/statsbomb-logo.png" alt="StatsBomb" style="height:14px;width:auto;vertical-align:-2px;margin-right:8px">Données : StatsBomb Open Data (Hudl). Seuls les joueurs visibles à l'image sont connus ; le flou et le gazon grisé marquent ce que la caméra ne voyait pas.</p>
+  </main>
+  <script>
+    // Intégration dans la page d'accueil : mode sans marges, et hauteur envoyée à la page parente.
+    if (new URLSearchParams(location.search).has('embed')) document.body.classList.add('embed');
+    if (window.parent !== window) {
+      const post = () => window.parent.postMessage({ type: 'studio-j1-height', height: document.documentElement.scrollHeight }, '*');
+      new ResizeObserver(post).observe(document.body);
+      window.addEventListener('load', post);
+    }
+  </script>
+  <script type="module" src="js/maquette.js"></script>
+</body>
+</html>

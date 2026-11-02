@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Fiche J+1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/fiche.css">
+</head>
+<body>
+  <nav class="bar no-print">
+    <a href="./">← Studio J+1</a>
+    <button id="print" type="button">Imprimer / PDF</button>
+  </nav>
+
+  <main class="sheet" id="sheet">
+    <header class="head">
+      <div class="kicker">Fiche J+1 · individualisation</div>
+      <div class="tags">● StatsBomb 360</div>
+      <h1 id="name"></h1>
+      <p class="meta" id="meta"></p>
+    </header>
+
+    <section class="block">
+      <h2>Ce que tu as bien fait</h2>
+      <div class="cards" id="strengths"></div>
+    </section>
+
+    <section class="block objective">
+      <h2>Ton objectif de la semaine</h2>
+      <div class="obj-title">Oser vers l'avant</div>
+      <p class="obj-line">Quand un partenaire est libre devant toi avec une ligne dégagée, joue-le.</p>
+      <div class="kpi">
+        <div class="kpi-label" id="kpi-label"></div>
+        <div id="kpi-chart"></div>
+        <p class="kpi-def" id="kpi-def"></p>
+      </div>
+      <div class="follow" id="follow"></div>
+    </section>
+
+    <section class="block">
+      <h2>Même situation, un pro</h2>
+      <div class="twin-grid">
+        <figure id="twin-fig"></figure>
+        <div class="twin-text" id="twin-text"></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>À toi</h2>
+      <ol class="questions">
+        <li>Avant de recevoir, qui était libre devant toi ?</li>
+        <li>Qu'est-ce qui t'a fait choisir la passe à côté ?</li>
+        <li>Où te places-tu pour avoir deux lignes de passe vers l'avant ?</li>
+      </ol>
+    </section>
+
+    <footer class="foot"><img class="sb-logo" src="img/statsbomb-logo.png" alt="StatsBomb" width="100" height="16"><span id="foot"></span></footer>
+  </main>
+
+  <script type="module" src="js/fiche.js"></script>
+</body>
+</html>

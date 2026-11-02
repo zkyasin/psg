@@ -1,0 +1,260 @@
+:root {
+  --page: #f3f2ef;
+  --paper: #fbfaf7;
+  --line: #e5e2dc;
+  --ink: #16171a;
+  --ink-2: #3a3c42;
+  --muted: #8d8b86;
+  --red: #c8452f;
+  --ghost: #5671a6;
+  --navy: #1d2b4f;
+  --serif: 'EB Garamond', Garamond, 'Times New Roman', serif;
+  --sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.bar {
+  max-width: 210mm;
+  margin: 20px auto 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.bar a { color: var(--ink-2); text-decoration: none; }
+
+.bar button {
+  font: inherit;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sheet {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto 40px;
+  padding: 13mm 14mm 10mm;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 12px 40px rgba(0, 0, 0, .06);
+  display: flex;
+  flex-direction: column;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 4mm;
+  margin-bottom: 5mm;
+}
+
+.kicker,
+.tags {
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tags { letter-spacing: .04em; text-transform: none; }
+
+h1 {
+  grid-column: 1 / -1;
+  margin: 6px 0 2px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 46px;
+  line-height: 1;
+}
+
+.meta {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-2);
+}
+
+h2 {
+  margin: 0 0 3mm;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.block { margin-bottom: 6mm; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5mm;
+}
+
+.card { border-top: 2px solid var(--ink); padding-top: 3mm; }
+.card .big { font-family: var(--serif); font-size: 40px; line-height: 1; }
+.card .big small { font-size: 22px; color: var(--muted); }
+.card .what { margin: 2mm 0 1mm; font-size: 12.5px; line-height: 1.35; }
+.card .sub { font-size: 11px; line-height: 1.4; color: var(--muted); }
+
+.obj-title { font-family: var(--serif); font-size: 30px; line-height: 1.05; color: var(--red); }
+.obj-line { margin: 1mm 0 3mm; font-family: var(--serif); font-size: 17px; }
+.kpi-label { margin-bottom: 1mm; font-size: 12px; font-weight: 600; }
+.kpi-def { margin: 1mm 0 0; font-size: 10px; line-height: 1.4; color: var(--muted); }
+
+#kpi-chart svg { display: block; width: 100%; height: auto; }
+#kpi-chart .axis { stroke: var(--ink); stroke-width: 1; }
+#kpi-chart .scale { font: 11px var(--sans); fill: var(--muted); }
+#kpi-chart .pro { stroke: var(--ghost); stroke-width: 2; }
+#kpi-chart .pro-label { font: 11.5px var(--sans); fill: var(--ghost); }
+#kpi-chart .mean { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+#kpi-chart .mean-label { font: 11.5px var(--sans); fill: var(--ink-2); }
+#kpi-chart .next { fill: var(--navy); }
+#kpi-chart .next-label { font: 600 12px var(--sans); fill: var(--navy); }
+#kpi-chart .match { fill: var(--red); }
+#kpi-chart .match-label { font: 600 12px var(--sans); fill: var(--red); }
+
+.follow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5mm;
+  margin-top: 3mm;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.follow b { font-weight: 600; }
+
+.tag {
+  display: inline-block;
+  margin-bottom: 1mm;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.twin-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 5mm;
+  align-items: start;
+}
+
+.twin-grid figure { margin: 0; border-radius: 6px; overflow: hidden; }
+.twin-grid figure svg { display: block; width: 100%; height: auto; }
+.twin-text { font-size: 12.5px; line-height: 1.5; }
+.twin-text p { margin: 0 0 2mm; }
+.twin-text .when { margin-bottom: 1mm; font-family: var(--serif); font-size: 22px; }
+
+.badge {
+  display: inline-block;
+  padding: 1px 8px;
+  font-size: 10px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+}
+
+.badge.ok { color: #2e6a46; border-color: #9cc5a5; }
+
+.legend {
+  display: grid;
+  gap: 1mm;
+  margin-top: 3mm;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 50%;
+  vertical-align: -1px;
+}
+
+.questions {
+  margin: 0;
+  padding-left: 5mm;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.foot {
+  margin-top: auto;
+  padding-top: 3mm;
+  font-size: 9.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+.error { color: var(--red); font-size: 13px; }
+
+@media print {
+  @page { size: A4; margin: 0; }
+  html, body { background: #fff; }
+  .no-print { display: none !important; }
+  .sheet {
+    width: 210mm;
+    height: 297mm;
+    min-height: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@media screen and (max-width: 820px) {
+  .bar { margin: 14px 16px 8px; }
+  .sheet { width: auto; min-height: 0; margin: 0 16px 24px; padding: 22px 18px; }
+  .cards, .twin-grid, .follow { grid-template-columns: 1fr; }
+  h1 { font-size: 38px; }
+}
+
+/* Impression : tout tient sur une page A4. */
+@media print {
+  .sheet { padding: 10mm 12mm 8mm; }
+  .head { padding-bottom: 3mm; margin-bottom: 4mm; }
+  h1 { font-size: 38px; }
+  .meta { font-size: 15px; }
+  .block { margin-bottom: 4mm; }
+  h2 { margin-bottom: 2mm; }
+  .card { padding-top: 2mm; }
+  .card .big { font-size: 32px; }
+  .card .what { font-size: 11.5px; margin: 1.5mm 0 .5mm; }
+  .obj-title { font-size: 26px; }
+  .obj-line { font-size: 15px; margin: .5mm 0 2mm; }
+  .follow { font-size: 11px; margin-top: 2mm; }
+  .twin-grid { grid-template-columns: 1.1fr 1fr; }
+  .twin-text { font-size: 11.5px; }
+  .twin-text .when { font-size: 19px; }
+  .legend { margin-top: 2mm; }
+  .questions { font-size: 15px; line-height: 1.4; }
+}
+
+.foot { display: flex; gap: 10px; align-items: flex-start; }
+.sb-logo { height: 14px; width: auto; margin-top: 1px; }

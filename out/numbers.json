@@ -1,0 +1,1037 @@
+{
+ "version": 1,
+ "attribution": "Données : StatsBomb Open Data (Hudl StatsBomb)",
+ "player": {
+  "id": 144059,
+  "name": "Warren Zaïre-Emery",
+  "short": "Warren",
+  "team": "PSG",
+  "birth_date": "2006-03-08",
+  "age_at_match": {
+   "years": 16,
+   "days": 361,
+   "days_to_next_birthday": 4
+  }
+ },
+ "match": {
+  "match": {
+   "id": 3837896,
+   "label": "PSG 4-2 Nantes",
+   "date": "2023-03-04",
+   "competition": "Ligue 1 2022/23"
+  },
+  "minutes": 86.1,
+  "minutes_midfield": 86.1,
+  "roles": [
+   "Center Defensive Midfield"
+  ],
+  "events_total": 303,
+  "actions": 302,
+  "actions_with_360": 274,
+  "passes": {
+   "attempted": 89,
+   "completed": 87,
+   "completion_pct": 97.8,
+   "progressive_completed": 6,
+   "line_breaking_completed": 17,
+   "line_breaking_per90": 17.77,
+   "under_pressure_attempted": 28,
+   "under_pressure_completed": 26,
+   "key_passes": 0
+  },
+  "receptions": {
+   "successful": 82,
+   "with_360": 75,
+   "pressed": 32,
+   "pressed_kept": 29,
+   "pressed_kept_pct": 90.6
+  },
+  "midfield_passing": {
+   "attempted": 89,
+   "completed": 87,
+   "progressive_completed": 6,
+   "line_breaking_completed": 17
+  },
+  "carries": {
+   "total": 82,
+   "progressive": 4
+  },
+  "defending": {
+   "pressures": 33,
+   "counterpressures": 8,
+   "recoveries": 7
+  },
+  "losses": {
+   "miscontrols": 1,
+   "dispossessed": 1,
+   "failed_passes": 2
+  },
+  "shots": 1,
+  "codes": {
+   "passe_progressive": 6,
+   "passe_elimine_2": 17,
+   "conduite_progressive": 4,
+   "passe_cle": 0,
+   "reception_sous_pression": 32,
+   "passe_sous_pression": 28,
+   "pression": 25,
+   "contre_pressing": 8,
+   "recuperation": 7,
+   "perte": 2,
+   "passe_non_aboutie": 2
+  }
+ },
+ "next_match": {
+  "match": {
+   "id": 3837902,
+   "label": "Brest 1-2 PSG",
+   "date": "2023-03-11",
+   "competition": "Ligue 1 2022/23"
+  },
+  "minutes": 92.4,
+  "minutes_midfield": 79.5,
+  "roles": [
+   "Right Center Midfield",
+   "Right Wing Back"
+  ],
+  "events_total": 238,
+  "actions": 237,
+  "actions_with_360": 194,
+  "passes": {
+   "attempted": 66,
+   "completed": 64,
+   "completion_pct": 97.0,
+   "progressive_completed": 6,
+   "line_breaking_completed": 12,
+   "line_breaking_per90": 11.69,
+   "under_pressure_attempted": 15,
+   "under_pressure_completed": 14,
+   "key_passes": 0
+  },
+  "receptions": {
+   "successful": 63,
+   "with_360": 52,
+   "pressed": 18,
+   "pressed_kept": 17,
+   "pressed_kept_pct": 94.4
+  },
+  "midfield_passing": {
+   "attempted": 60,
+   "completed": 58,
+   "progressive_completed": 5,
+   "line_breaking_completed": 11
+  },
+  "carries": {
+   "total": 58,
+   "progressive": 1
+  },
+  "defending": {
+   "pressures": 31,
+   "counterpressures": 4,
+   "recoveries": 4
+  },
+  "losses": {
+   "miscontrols": 0,
+   "dispossessed": 0,
+   "failed_passes": 2
+  },
+  "shots": 1,
+  "codes": {
+   "passe_progressive": 6,
+   "passe_elimine_2": 12,
+   "conduite_progressive": 1,
+   "passe_cle": 0,
+   "reception_sous_pression": 18,
+   "passe_sous_pression": 15,
+   "pression": 27,
+   "contre_pressing": 4,
+   "recuperation": 4,
+   "perte": 0,
+   "passe_non_aboutie": 2
+  }
+ },
+ "kpi": {
+  "key": "forward_use",
+  "unit": "%",
+  "label": "Quand une ligne vers l'avant est ouverte, part des fois où tu joues vers l'avant",
+  "definition": "Réceptions où au moins une ligne de passe vers l'avant (gain d'au moins 3 m, passe d'au plus 40 m) était ouverte selon le modèle de temps d'interception, et part de ces réceptions suivies d'une passe vers l'avant.",
+  "match": 31.2,
+  "next_match": 31.7
+ },
+ "kpi_alternatives": [
+  {
+   "label": "Part des passes réussies qui font avancer le jeu",
+   "definition": "Passes réussies jouées au milieu, hors coups de pied arrêtés, avec un gain d'au moins 10 m vers le but ou une entrée dans la surface, rapportées à toutes ses passes réussies au milieu.",
+   "unit": "%",
+   "key": "forward_share",
+   "match": 6.9,
+   "next_match": 8.6
+  },
+  {
+   "label": "Passes qui éliminent au moins 2 adversaires, pour 90 minutes au milieu",
+   "definition": "Passes réussies hors coups de pied arrêtés qui dépassent au moins 2 adversaires visibles sur la photo 360, ramenées à 90 minutes jouées au milieu.",
+   "unit": "/90 min",
+   "key": "line_breaking_per90",
+   "match": 17.77,
+   "next_match": 12.45
+  }
+ ],
+ "kpi_benchmarks": {
+  "note": "Mêmes définitions et mêmes données (photos 360), sur tous les matchs du corpus joués au milieu.",
+  "focus_corpus": {
+   "id": 144059,
+   "name": "Warren",
+   "matches": 15,
+   "minutes_midfield": 397.4,
+   "passes_completed": 281,
+   "forward_share": 10.3,
+   "line_breaking_per90": 15.17
+  },
+  "players": [
+   {
+    "id": 6655,
+    "name": "Fabián Ruiz",
+    "matches": 32,
+    "minutes_midfield": 2354.7,
+    "passes_completed": 1791,
+    "forward_share": 15.9,
+    "line_breaking_per90": 18.77
+   },
+   {
+    "id": 34639,
+    "name": "Vitinha",
+    "matches": 28,
+    "minutes_midfield": 1958.1,
+    "passes_completed": 1400,
+    "forward_share": 12.3,
+    "line_breaking_per90": 15.63
+   },
+   {
+    "id": 3166,
+    "name": "Marco Verratti",
+    "matches": 24,
+    "minutes_midfield": 1912.5,
+    "passes_completed": 1964,
+    "forward_share": 19.7,
+    "line_breaking_per90": 32.33
+   },
+   {
+    "id": 30486,
+    "name": "Pedri",
+    "matches": 12,
+    "minutes_midfield": 1238.7,
+    "passes_completed": 849,
+    "forward_share": 22.7,
+    "line_breaking_per90": 22.74
+   },
+   {
+    "id": 5203,
+    "name": "Sergio Busquets",
+    "matches": 8,
+    "minutes_midfield": 951.4,
+    "passes_completed": 557,
+    "forward_share": 19.7,
+    "line_breaking_per90": 17.69
+   },
+   {
+    "id": 6583,
+    "name": "Carlos Soler",
+    "matches": 18,
+    "minutes_midfield": 819.3,
+    "passes_completed": 410,
+    "forward_share": 13.2,
+    "line_breaking_per90": 10.66
+   },
+   {
+    "id": 6765,
+    "name": "Rodri",
+    "matches": 11,
+    "minutes_midfield": 797.1,
+    "passes_completed": 591,
+    "forward_share": 18.8,
+    "line_breaking_per90": 18.18
+   },
+   {
+    "id": 3593,
+    "name": "Renato Sanches",
+    "matches": 20,
+    "minutes_midfield": 734.1,
+    "passes_completed": 582,
+    "forward_share": 16.8,
+    "line_breaking_per90": 19.86
+   },
+   {
+    "id": 5199,
+    "name": "Koke",
+    "matches": 8,
+    "minutes_midfield": 559.2,
+    "passes_completed": 451,
+    "forward_share": 22.2,
+    "line_breaking_per90": 22.85
+   },
+   {
+    "id": 13621,
+    "name": "Danilo Pereira",
+    "matches": 15,
+    "minutes_midfield": 447.8,
+    "passes_completed": 343,
+    "forward_share": 18.4,
+    "line_breaking_per90": 19.7
+   },
+   {
+    "id": 133353,
+    "name": "Gavi",
+    "matches": 4,
+    "minutes_midfield": 303.3,
+    "passes_completed": 135,
+    "forward_share": 10.4,
+    "line_breaking_per90": 8.31
+   },
+   {
+    "id": 3042,
+    "name": "Mikel Merino",
+    "matches": 4,
+    "minutes_midfield": 161.9,
+    "passes_completed": 94,
+    "forward_share": 19.1,
+    "line_breaking_per90": 20.01
+   },
+   {
+    "id": 24921,
+    "name": "Martín Zubimendi",
+    "matches": 4,
+    "minutes_midfield": 157.0,
+    "passes_completed": 105,
+    "forward_share": 23.8,
+    "line_breaking_per90": 22.36
+   },
+   {
+    "id": 16532,
+    "name": "Daniel Olmo",
+    "matches": 3,
+    "minutes_midfield": 152.9,
+    "passes_completed": 44,
+    "forward_share": 13.6,
+    "line_breaking_per90": 9.42
+   },
+   {
+    "id": 5208,
+    "name": "Thiago Alcântara",
+    "matches": 4,
+    "minutes_midfield": 91.4,
+    "passes_completed": 73,
+    "forward_share": 19.2,
+    "line_breaking_per90": 18.71
+   },
+   {
+    "id": 16308,
+    "name": "Leandro Paredes",
+    "matches": 3,
+    "minutes_midfield": 52.2,
+    "passes_completed": 66,
+    "forward_share": 18.2,
+    "line_breaking_per90": 20.69
+   }
+  ],
+  "seconds": 0.17
+ },
+ "forward_options": {
+  "definition": "Réceptions où au moins une ligne de passe vers l'avant (gain d'au moins 3 m, passe d'au plus 40 m) était ouverte selon le modèle de temps d'interception, et part de ces réceptions suivies d'une passe vers l'avant.",
+  "params": {
+   "vBall": 15,
+   "vPlayer": 6,
+   "reaction": 0.25,
+   "controlRadius": 1.2,
+   "sampleStep": 0.5,
+   "forwardMin": 3,
+   "breakMin": 2,
+   "maxPass": 40,
+   "sideBand": 6
+  },
+  "match": {
+   "receptions": 75,
+   "with_open_forward_lane": 64,
+   "played_forward": 20,
+   "share": 31.2
+  },
+  "next_match": {
+   "receptions": 48,
+   "with_open_forward_lane": 41,
+   "played_forward": 13,
+   "share": 31.7
+  },
+  "focus_corpus": {
+   "receptions": 244,
+   "with_open_forward_lane": 184,
+   "played_forward": 69,
+   "share": 37.5
+  },
+  "players": [
+   {
+    "receptions": 1653,
+    "with_open_forward_lane": 1278,
+    "played_forward": 658,
+    "share": 51.5,
+    "id": 3166,
+    "name": "Marco Verratti"
+   },
+   {
+    "receptions": 1611,
+    "with_open_forward_lane": 1171,
+    "played_forward": 533,
+    "share": 45.5,
+    "id": 6655,
+    "name": "Fabián Ruiz"
+   },
+   {
+    "receptions": 1233,
+    "with_open_forward_lane": 819,
+    "played_forward": 313,
+    "share": 38.2,
+    "id": 34639,
+    "name": "Vitinha"
+   },
+   {
+    "receptions": 809,
+    "with_open_forward_lane": 570,
+    "played_forward": 259,
+    "share": 45.4,
+    "id": 30486,
+    "name": "Pedri"
+   },
+   {
+    "receptions": 565,
+    "with_open_forward_lane": 408,
+    "played_forward": 181,
+    "share": 44.4,
+    "id": 3593,
+    "name": "Renato Sanches"
+   },
+   {
+    "receptions": 503,
+    "with_open_forward_lane": 401,
+    "played_forward": 173,
+    "share": 43.1,
+    "id": 6765,
+    "name": "Rodri"
+   },
+   {
+    "receptions": 481,
+    "with_open_forward_lane": 393,
+    "played_forward": 186,
+    "share": 47.3,
+    "id": 5203,
+    "name": "Sergio Busquets"
+   },
+   {
+    "receptions": 433,
+    "with_open_forward_lane": 281,
+    "played_forward": 124,
+    "share": 44.1,
+    "id": 5199,
+    "name": "Koke"
+   },
+   {
+    "receptions": 396,
+    "with_open_forward_lane": 222,
+    "played_forward": 80,
+    "share": 36.0,
+    "id": 6583,
+    "name": "Carlos Soler"
+   },
+   {
+    "receptions": 285,
+    "with_open_forward_lane": 245,
+    "played_forward": 130,
+    "share": 53.1,
+    "id": 13621,
+    "name": "Danilo Pereira"
+   },
+   {
+    "receptions": 143,
+    "with_open_forward_lane": 84,
+    "played_forward": 26,
+    "share": 31.0,
+    "id": 133353,
+    "name": "Gavi"
+   },
+   {
+    "receptions": 93,
+    "with_open_forward_lane": 75,
+    "played_forward": 36,
+    "share": 48.0,
+    "id": 24921,
+    "name": "Martín Zubimendi"
+   },
+   {
+    "receptions": 93,
+    "with_open_forward_lane": 64,
+    "played_forward": 33,
+    "share": 51.6,
+    "id": 3042,
+    "name": "Mikel Merino"
+   },
+   {
+    "receptions": 63,
+    "with_open_forward_lane": 48,
+    "played_forward": 25,
+    "share": 52.1,
+    "id": 5208,
+    "name": "Thiago Alcântara"
+   },
+   {
+    "receptions": 60,
+    "with_open_forward_lane": 47,
+    "played_forward": 22,
+    "share": 46.8,
+    "id": 16308,
+    "name": "Leandro Paredes"
+   },
+   {
+    "receptions": 59,
+    "with_open_forward_lane": 23,
+    "played_forward": 10,
+    "share": 43.5,
+    "id": 16532,
+    "name": "Daniel Olmo"
+   }
+  ],
+  "seconds": 1.89
+ },
+ "codes": [
+  {
+   "key": "passe_progressive",
+   "sportscode": "WZE - Passe progressive",
+   "label": "Passe vers l'avant",
+   "objective": "Progresser",
+   "rule": "Passe réussie hors coup de pied arrêté, avec un gain d'au moins 10 m vers le but ou une entrée dans la surface.",
+   "color": "#2E86DE",
+   "match": 6,
+   "next_match": 6
+  },
+  {
+   "key": "passe_elimine_2",
+   "sportscode": "WZE - Passe qui elimine 2+",
+   "label": "Passe qui élimine au moins 2 adversaires",
+   "objective": "Progresser",
+   "rule": "Passe réussie hors coup de pied arrêté ; au moins 2 adversaires visibles sur la photo 360 (gardien exclu) se trouvent entre le point de départ et le point d'arrivée, dans la profondeur.",
+   "color": "#1A5276",
+   "match": 17,
+   "next_match": 12
+  },
+  {
+   "key": "conduite_progressive",
+   "sportscode": "WZE - Conduite progressive",
+   "label": "Conduite vers l'avant",
+   "objective": "Progresser",
+   "rule": "Conduite de balle avec un gain d'au moins 10 m vers le but ou une entrée dans la surface.",
+   "color": "#17A589",
+   "match": 4,
+   "next_match": 1
+  },
+  {
+   "key": "passe_cle",
+   "sportscode": "WZE - Passe cle",
+   "label": "Passe décisive ou menant à un tir",
+   "objective": "Progresser",
+   "rule": "Passe suivie d'un tir d'un partenaire (shot_assist) ou d'un but (goal_assist).",
+   "color": "#FFFFFF",
+   "match": 0,
+   "next_match": 0
+  },
+  {
+   "key": "reception_sous_pression",
+   "sportscode": "WZE - Reception sous pression",
+   "label": "Réception sous pression",
+   "objective": "Resister a la pression",
+   "rule": "Réception réussie, puis pression adverse avant qu'il lâche le ballon (indicateur « under_pressure » de StatsBomb sur la réception ou sur ses actions suivantes).",
+   "color": "#DA291C",
+   "match": 32,
+   "next_match": 18
+  },
+  {
+   "key": "passe_sous_pression",
+   "sportscode": "WZE - Passe sous pression",
+   "label": "Passe sous pression",
+   "objective": "Resister a la pression",
+   "rule": "Passe (hors touche) jouée sous pression, réussie ou non.",
+   "color": "#8E44AD",
+   "match": 28,
+   "next_match": 15
+  },
+  {
+   "key": "pression",
+   "sportscode": "WZE - Pression",
+   "label": "Pression",
+   "objective": "Presser et recuperer",
+   "rule": "Événement Pressure, hors contre-pressing.",
+   "color": "#F1C40F",
+   "match": 25,
+   "next_match": 27
+  },
+  {
+   "key": "contre_pressing",
+   "sportscode": "WZE - Contre-pressing",
+   "label": "Contre-pressing",
+   "objective": "Presser et recuperer",
+   "rule": "Événement Pressure dans les secondes qui suivent une perte de balle de l'équipe (counterpress).",
+   "color": "#F39C12",
+   "match": 8,
+   "next_match": 4
+  },
+  {
+   "key": "recuperation",
+   "sportscode": "WZE - Recuperation",
+   "label": "Récupération",
+   "objective": "Presser et recuperer",
+   "rule": "Ball Recovery réussie, interception gagnée ou tacle gagné.",
+   "color": "#27AE60",
+   "match": 7,
+   "next_match": 4
+  },
+  {
+   "key": "perte",
+   "sportscode": "WZE - Perte de balle",
+   "label": "Perte de balle",
+   "objective": "Securiser le ballon",
+   "rule": "Contrôle manqué (Miscontrol) ou ballon perdu au duel (Dispossessed).",
+   "color": "#7F8C8D",
+   "match": 2,
+   "next_match": 0
+  },
+  {
+   "key": "passe_non_aboutie",
+   "sportscode": "WZE - Passe non aboutie",
+   "label": "Passe non aboutie",
+   "objective": "Securiser le ballon",
+   "rule": "Passe (hors touche) incomplète, sortie ou hors-jeu.",
+   "color": "#34495E",
+   "match": 2,
+   "next_match": 2
+  }
+ ],
+ "library": {
+  "situations": 8480,
+  "min_receptions_per_player": 40,
+  "players": [
+   {
+    "id": 3166,
+    "name": "Marco Verratti",
+    "teams": [
+     "PSG"
+    ],
+    "situations": 1653
+   },
+   {
+    "id": 6655,
+    "name": "Fabián Ruiz",
+    "teams": [
+     "Espagne",
+     "PSG"
+    ],
+    "situations": 1611
+   },
+   {
+    "id": 34639,
+    "name": "Vitinha",
+    "teams": [
+     "PSG"
+    ],
+    "situations": 1233
+   },
+   {
+    "id": 30486,
+    "name": "Pedri",
+    "teams": [
+     "Espagne"
+    ],
+    "situations": 809
+   },
+   {
+    "id": 3593,
+    "name": "Renato Sanches",
+    "teams": [
+     "PSG"
+    ],
+    "situations": 565
+   },
+   {
+    "id": 6765,
+    "name": "Rodri",
+    "teams": [
+     "Espagne"
+    ],
+    "situations": 503
+   },
+   {
+    "id": 5203,
+    "name": "Sergio Busquets",
+    "teams": [
+     "Espagne"
+    ],
+    "situations": 481
+   },
+   {
+    "id": 5199,
+    "name": "Koke",
+    "teams": [
+     "Espagne"
+    ],
+    "situations": 433
+   },
+   {
+    "id": 6583,
+    "name": "Carlos Soler",
+    "teams": [
+     "Espagne",
+     "PSG"
+    ],
+    "situations": 396
+   },
+   {
+    "id": 13621,
+    "name": "Danilo Pereira",
+    "teams": [
+     "PSG"
+    ],
+    "situations": 285
+   },
+   {
+    "id": 133353,
+    "name": "Gavi",
+    "teams": [
+     "Espagne"
+    ],
+    "situations": 143
+   },
+   {
+    "id": 24921,
+    "name": "Martín Zubimendi",
+    "teams": [
+     "Espagne"
+    ],
+    "situations": 93
+   },
+   {
+    "id": 3042,
+    "name": "Mikel Merino",
+    "teams": [
+     "Espagne"
+    ],
+    "situations": 93
+   },
+   {
+    "id": 5208,
+    "name": "Thiago Alcântara",
+    "teams": [
+     "Espagne"
+    ],
+    "situations": 63
+   },
+   {
+    "id": 16308,
+    "name": "Leandro Paredes",
+    "teams": [
+     "PSG"
+    ],
+    "situations": 60
+   },
+   {
+    "id": 16532,
+    "name": "Daniel Olmo",
+    "teams": [
+     "Espagne"
+    ],
+    "situations": 59
+   }
+  ],
+  "competitions": [
+   {
+    "label": "Coupe du monde 2022",
+    "matches": 4,
+    "situations": 881
+   },
+   {
+    "label": "Euro 2020",
+    "matches": 6,
+    "situations": 1305
+   },
+   {
+    "label": "Euro 2024",
+    "matches": 7,
+    "situations": 982
+   },
+   {
+    "label": "Ligue 1 2022/23",
+    "matches": 31,
+    "situations": 5312
+   }
+  ]
+ },
+ "search": {
+  "queries": 75,
+  "queries_pressed": 31,
+  "twins_per_query": 3,
+  "extract_seconds": 5.8,
+  "index_seconds": 0.56,
+  "search_seconds": 7.85,
+  "ms_per_query": 104.6,
+  "parameters": {
+   "k_opponents": 6,
+   "k_teammates": 4,
+   "radius_m": 25.0,
+   "max_shift_m": 15.0,
+   "closeness_scale_m": 10.0,
+   "unmatched_penalty_m": 8.0,
+   "out_of_view_factor": 0.35,
+   "weights": {
+    "location": 0.4,
+    "opponents": 1.0,
+    "teammates": 0.6,
+    "angle": 2.5,
+    "pressure": 0.5,
+    "mirror": 0.75
+   }
+  },
+  "best_distance": {
+   "min": 14.42,
+   "median": 20.11,
+   "max": 28.95
+  }
+ },
+ "validation": null,
+ "session_themes": [
+  {
+   "key": "casser_une_ligne",
+   "tone": "positif",
+   "title": "Casser une ligne",
+   "rule": "Passes réussies hors coups de pied arrêtés qui dépassent au moins 2 adversaires visibles (photo 360), triées par nombre d'adversaires dépassés.",
+   "actions": [
+    {
+     "scene_id": "wze-2-8457-533b",
+     "receipt_event_id": "533b9f54-2382-4507-bba4-57d126a17bf4",
+     "action_event_id": "be2a63c4-c1cd-4dc4-8651-99d2f2b54533",
+     "period": 2,
+     "minute": 84,
+     "second": 59,
+     "summary": "84:59 · passe réussie (+22 m) · 4 adversaires dépassés (photo 360)"
+    },
+    {
+     "scene_id": "wze-1-4240-7d5b",
+     "receipt_event_id": "7d5b4d76-c277-4863-854f-bb19d5dac064",
+     "action_event_id": "bba06a19-6eae-48a5-bd45-7f0c6dec5915",
+     "period": 1,
+     "minute": 42,
+     "second": 44,
+     "summary": "42:44 · passe réussie (+13 m) · 4 adversaires dépassés (photo 360)"
+    },
+    {
+     "scene_id": "wze-2-4959-b0b0",
+     "receipt_event_id": "b0b0d11a-206a-464b-bebf-813392fe50dc",
+     "action_event_id": "650463e3-7afb-40ca-9d35-664e2b6d6980",
+     "period": 2,
+     "minute": 50,
+     "second": 1,
+     "summary": "50:01 · passe réussie (+10 m) · 4 adversaires dépassés (photo 360)"
+    },
+    {
+     "scene_id": "wze-1-2553-902e",
+     "receipt_event_id": "902e3883-0767-4fc4-8dfd-4880ada66673",
+     "action_event_id": "973e147d-772a-4320-a50d-151aa5ad2bd5",
+     "period": 1,
+     "minute": 25,
+     "second": 54,
+     "summary": "25:54 · passe réussie (+8 m) · 4 adversaires dépassés (photo 360)"
+    },
+    {
+     "scene_id": "wze-2-7656-b4d9",
+     "receipt_event_id": "b4d903f5-a152-4f92-92a2-e148ca2b8928",
+     "action_event_id": "03902423-5978-4947-bd2c-704e51acae6c",
+     "period": 2,
+     "minute": 76,
+     "second": 59,
+     "summary": "76:59 · passe réussie (+10 m) · 3 adversaires dépassés (photo 360)"
+    }
+   ]
+  },
+  {
+   "key": "garder_sous_pression",
+   "tone": "positif",
+   "title": "Recevoir sous pression, garder le ballon",
+   "rule": "Réceptions suivies d'une pression adverse, où le ballon est conservé (passe réussie ou conduite), triées par distance au plus proche adversaire.",
+   "actions": [
+    {
+     "scene_id": "wze-1-4312-e3be",
+     "receipt_event_id": "e3beaad2-403e-4a83-b4c3-b874409ba0f8",
+     "action_event_id": "e3beaad2-403e-4a83-b4c3-b874409ba0f8",
+     "period": 1,
+     "minute": 43,
+     "second": 12,
+     "summary": "43:12 · reçu avec un adversaire à 1.2 m · passe réussie (-8 m)"
+    },
+    {
+     "scene_id": "wze-1-0954-01cc",
+     "receipt_event_id": "01cc2dde-9d42-430f-8e57-a47f8656704a",
+     "action_event_id": "01cc2dde-9d42-430f-8e57-a47f8656704a",
+     "period": 1,
+     "minute": 9,
+     "second": 54,
+     "summary": "09:54 · reçu avec un adversaire à 1.9 m · passe réussie (-3 m)"
+    },
+    {
+     "scene_id": "wze-1-0940-b1cb",
+     "receipt_event_id": "b1cb92c3-85b9-47b9-b7d5-604ffda3ccad",
+     "action_event_id": "b1cb92c3-85b9-47b9-b7d5-604ffda3ccad",
+     "period": 1,
+     "minute": 9,
+     "second": 40,
+     "summary": "09:40 · reçu avec un adversaire à 2.1 m · passe réussie (+4 m)"
+    },
+    {
+     "scene_id": "wze-1-2842-5bd4",
+     "receipt_event_id": "5bd410ea-b9ab-4031-a8e0-245f55afc4c2",
+     "action_event_id": "5bd410ea-b9ab-4031-a8e0-245f55afc4c2",
+     "period": 1,
+     "minute": 28,
+     "second": 42,
+     "summary": "28:42 · reçu avec un adversaire à 2.2 m · passe réussie (+4 m)"
+    },
+    {
+     "scene_id": "wze-1-2543-f9a6",
+     "receipt_event_id": "f9a6e248-8937-44bb-9798-8e3bcf782d7d",
+     "action_event_id": "f9a6e248-8937-44bb-9798-8e3bcf782d7d",
+     "period": 1,
+     "minute": 25,
+     "second": 43,
+     "summary": "25:43 · reçu avec un adversaire à 2.4 m · passe réussie (-2 m)"
+    }
+   ]
+  },
+  {
+   "key": "oser_vers_l_avant",
+   "tone": "axe de progrès",
+   "title": "Oser vers l'avant",
+   "rule": "Réceptions suivies d'une passe latérale ou en retrait (gain d'au plus 2 m) alors qu'au moins une ligne de passe vers l'avant était ouverte selon le modèle de temps d'interception (le même que la maquette 3D). Positions figées sur une photo : à valider à l'œil.",
+   "actions": [
+    {
+     "scene_id": "wze-1-2538-2a4e",
+     "receipt_event_id": "2a4e1043-e308-4e21-8e55-8f94484b7fad",
+     "action_event_id": "2a4e1043-e308-4e21-8e55-8f94484b7fad",
+     "period": 1,
+     "minute": 25,
+     "second": 38,
+     "summary": "25:38 · passe réussie (+0 m) alors que 3 lignes vers l'avant étaient ouvertes (jusqu'à +16 m, 7 adversaires éliminés)"
+    },
+    {
+     "scene_id": "wze-1-0954-01cc",
+     "receipt_event_id": "01cc2dde-9d42-430f-8e57-a47f8656704a",
+     "action_event_id": "01cc2dde-9d42-430f-8e57-a47f8656704a",
+     "period": 1,
+     "minute": 9,
+     "second": 54,
+     "summary": "09:54 · passe réussie (-3 m) alors que 3 lignes vers l'avant étaient ouvertes (jusqu'à +16 m, 5 adversaires éliminés)"
+    },
+    {
+     "scene_id": "wze-1-0000-4761",
+     "receipt_event_id": "476159f7-19df-47c9-b410-2bde8bc6afca",
+     "action_event_id": "476159f7-19df-47c9-b410-2bde8bc6afca",
+     "period": 1,
+     "minute": 0,
+     "second": 0,
+     "summary": "00:00 · passe réussie (-5 m) alors que 3 lignes vers l'avant étaient ouvertes (jusqu'à +10 m, 2 adversaires éliminés)"
+    },
+    {
+     "scene_id": "wze-2-4618-11e2",
+     "receipt_event_id": "11e2621f-ecaf-4e9f-a46a-d77ca53f98c1",
+     "action_event_id": "11e2621f-ecaf-4e9f-a46a-d77ca53f98c1",
+     "period": 2,
+     "minute": 46,
+     "second": 18,
+     "summary": "46:18 · passe réussie (-14 m) alors que 2 lignes vers l'avant étaient ouvertes (jusqu'à +20 m, 6 adversaires éliminés)"
+    },
+    {
+     "scene_id": "wze-2-7918-5249",
+     "receipt_event_id": "5249d2e1-ec99-4747-bd87-f10a69d817c2",
+     "action_event_id": "5249d2e1-ec99-4747-bd87-f10a69d817c2",
+     "period": 2,
+     "minute": 79,
+     "second": 18,
+     "summary": "79:18 · passe réussie (-1 m) alors que 2 lignes vers l'avant étaient ouvertes (jusqu'à +13 m, 6 adversaires éliminés)"
+    }
+   ]
+  },
+  {
+   "key": "presser_juste",
+   "tone": "alternative",
+   "title": "Presser juste",
+   "rule": "Pressions suivies d'une récupération de l'équipe en moins de 5 s.",
+   "actions": [
+    {
+     "scene_id": null,
+     "receipt_event_id": null,
+     "action_event_id": "f83c57c4-5fc5-4e85-8abd-9e780195eb46",
+     "period": 1,
+     "minute": 6,
+     "second": 28,
+     "summary": "06:28 · pression (tiers médian), ballon récupéré par l'équipe dans la même seconde"
+    },
+    {
+     "scene_id": null,
+     "receipt_event_id": null,
+     "action_event_id": "209534b1-7cd6-427a-bb00-4d7c30fc1476",
+     "period": 1,
+     "minute": 31,
+     "second": 59,
+     "summary": "31:59 · pression (tiers offensif), ballon récupéré par l'équipe 1 s plus tard"
+    },
+    {
+     "scene_id": null,
+     "receipt_event_id": null,
+     "action_event_id": "03efe4b1-fc53-404a-a245-8c7d6d3c9c93",
+     "period": 1,
+     "minute": 20,
+     "second": 58,
+     "summary": "20:58 · pression (tiers médian), ballon récupéré par l'équipe 1 s plus tard"
+    },
+    {
+     "scene_id": null,
+     "receipt_event_id": null,
+     "action_event_id": "caf3c834-0ffe-4ee9-88be-b85f3705e342",
+     "period": 1,
+     "minute": 21,
+     "second": 5,
+     "summary": "21:05 · pression (tiers défensif), ballon récupéré par l'équipe 1 s plus tard"
+    },
+    {
+     "scene_id": null,
+     "receipt_event_id": null,
+     "action_event_id": "5d9f9ba8-c09f-404f-afdc-a0c5c0cd9c07",
+     "period": 1,
+     "minute": 5,
+     "second": 58,
+     "summary": "05:58 · pression (tiers offensif), ballon récupéré par l'équipe 2 s plus tard"
+    }
+   ]
+  }
+ ],
+ "files": {
+  "xml_match": {
+   "path": "out/sportscode/WZE_PSG-Nantes_2023-03-04.xml",
+   "instances": 131,
+   "video_offsets_s": {
+    "1": 0.0,
+    "2": 3612.52
+   }
+  },
+  "xml_next_match": {
+   "path": "out/sportscode/WZE_Brest-PSG_2023-03-11.xml",
+   "instances": 89,
+   "video_offsets_s": {
+    "1": 0.0,
+    "2": 3823.19
+   }
+  },
+  "scenes": "web/data/candidates.json",
+  "validation_sheet": "out/validation/index.html"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "version": 1,
+ "note": "Séance J+1 : sélection humaine parmi les propositions du moteur (numbers.json, session_themes). Le positif d'abord, deux actions par thème, une question pour finir. twin = rang du jumeau affiché, null = aucun.",
+ "themes": [
+  {
+   "key": "casser_une_ligne",
+   "tone": "positif",
+   "title": "Casser une ligne",
+   "message": "{m.passes.line_breaking_completed} passes qui éliminent au moins deux adversaires : c'est une vraie force.",
+   "steps": [
+    {"scene": "wze-2-4959-b0b0", "twin": 1},
+    {"scene": "wze-2-8457-533b", "twin": null}
+   ],
+   "question": "Qu'as-tu vu avant de recevoir pour jouer aussi vite entre les lignes ?"
+  },
+  {
+   "key": "garder_sous_pression",
+   "tone": "positif",
+   "title": "Recevoir sous pression, garder le ballon",
+   "message": "Pressé à la réception, tu gardes le ballon {m.receptions.pressed_kept} fois sur {m.receptions.pressed}.",
+   "steps": [
+    {"scene": "wze-1-4312-e3be", "twin": null},
+    {"scene": "wze-1-0940-b1cb", "twin": null}
+   ],
+   "question": "Quand l'adversaire arrive dans ton dos, qu'est-ce qui t'aide à garder le ballon ?"
+  },
+  {
+   "key": "oser_vers_l_avant",
+   "tone": "axe de progrès",
+   "title": "Oser vers l'avant",
+   "message": "Une ligne vers l'avant était ouverte sur {fo.match.with_open_forward_lane} de tes réceptions : tu as joué vers l'avant {fo.match.played_forward} fois.",
+   "steps": [
+    {"scene": "wze-1-2538-2a4e", "twin": 1},
+    {"scene": "wze-2-4618-11e2", "twin": 1}
+   ],
+   "question": "Avant de recevoir, qui était libre devant toi ?"
+  }
+ ]
+}

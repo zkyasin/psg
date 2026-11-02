@@ -1,0 +1,1304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<file>
+  <SORT_INFO><sort_type>sort order</sort_type></SORT_INFO>
+  <ALL_INSTANCES>
+    <instance><ID>1</ID><start>18.18</start><end>26.18</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>00:23 Reception (passe de Lionel Messi)</free_text></instance>
+    <instance><ID>2</ID><start>50.70</start><end>58.70</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>00:55 Reception (passe de Kylian Mbappe)</free_text></instance>
+    <instance><ID>3</ID><start>52.17</start><end>60.17</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>0</text></label>
+      <free_text>00:57 Passe vers Danilo Pereira (+1 m)</free_text></instance>
+    <instance><ID>4</ID><start>128.96</start><end>136.96</end><code>WZE - Contre-pressing</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>pas de 360</text></label>
+      <free_text>02:13 Pression</free_text></instance>
+    <instance><ID>5</ID><start>237.79</start><end>245.79</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>04:02 Pression</free_text></instance>
+    <instance><ID>6</ID><start>272.31</start><end>280.31</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>04:37 Reception (passe de Kylian Mbappe)</free_text></instance>
+    <instance><ID>7</ID><start>273.47</start><end>281.47</end><code>WZE - Passe qui elimine 2+</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>2</text></label>
+      <free_text>04:38 Passe vers Danilo Pereira (+6 m)</free_text></instance>
+    <instance><ID>8</ID><start>273.47</start><end>281.47</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>2</text></label>
+      <free_text>04:38 Passe vers Danilo Pereira (+6 m)</free_text></instance>
+    <instance><ID>9</ID><start>330.80</start><end>338.80</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>05:35 Pression</free_text></instance>
+    <instance><ID>10</ID><start>353.78</start><end>361.78</end><code>WZE - Contre-pressing</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>05:58 Pression</free_text></instance>
+    <instance><ID>11</ID><start>355.90</start><end>363.90</end><code>WZE - Recuperation</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>06:00 Duel</free_text></instance>
+    <instance><ID>12</ID><start>383.21</start><end>391.21</end><code>WZE - Contre-pressing</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>pas de 360</text></label>
+      <free_text>06:28 Pression</free_text></instance>
+    <instance><ID>13</ID><start>463.31</start><end>471.31</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>3</text></label>
+      <free_text>07:48 Pression</free_text></instance>
+    <instance><ID>14</ID><start>539.03</start><end>547.03</end><code>WZE - Perte de balle</code>
+      <label><group>Objectif</group><text>Securiser le ballon</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>09:04 Controle manque</free_text></instance>
+    <instance><ID>15</ID><start>540.68</start><end>548.68</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>2</text></label>
+      <free_text>09:05 Pression</free_text></instance>
+    <instance><ID>16</ID><start>565.66</start><end>573.66</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>09:30 Pression</free_text></instance>
+    <instance><ID>17</ID><start>575.27</start><end>583.27</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>09:40 Reception (passe de Lionel Messi)</free_text></instance>
+    <instance><ID>18</ID><start>575.77</start><end>583.77</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>1</text></label>
+      <free_text>09:40 Passe vers Fabian Ruiz (+4 m)</free_text></instance>
+    <instance><ID>19</ID><start>585.58</start><end>593.58</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>09:50 Reception (passe de Fabian Ruiz)</free_text></instance>
+    <instance><ID>20</ID><start>587.17</start><end>595.17</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>0</text></label>
+      <free_text>09:52 Passe vers Sergio Ramos (-3 m)</free_text></instance>
+    <instance><ID>21</ID><start>589.21</start><end>597.21</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>09:54 Reception (passe de Sergio Ramos)</free_text></instance>
+    <instance><ID>22</ID><start>589.36</start><end>597.36</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>0</text></label>
+      <free_text>09:54 Passe vers Danilo Pereira (-3 m)</free_text></instance>
+    <instance><ID>23</ID><start>615.20</start><end>623.20</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>2</text></label>
+      <free_text>10:20 Reception (passe de Lionel Messi)</free_text></instance>
+    <instance><ID>24</ID><start>616.58</start><end>624.58</end><code>WZE - Passe qui elimine 2+</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>2</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>3</text></label>
+      <free_text>10:21 Passe vers Nordi Mukiele (+6 m)</free_text></instance>
+    <instance><ID>25</ID><start>616.58</start><end>624.58</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>2</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>3</text></label>
+      <free_text>10:21 Passe vers Nordi Mukiele (+6 m)</free_text></instance>
+    <instance><ID>26</ID><start>775.06</start><end>783.06</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>13:00 Pression</free_text></instance>
+    <instance><ID>27</ID><start>780.69</start><end>788.69</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>2</text></label>
+      <free_text>13:05 Pression</free_text></instance>
+    <instance><ID>28</ID><start>789.96</start><end>797.96</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>13:14 Reception (passe de Marquinhos)</free_text></instance>
+    <instance><ID>29</ID><start>791.19</start><end>799.19</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>2</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>0</text></label>
+      <free_text>13:16 Passe vers Fabian Ruiz (-1 m)</free_text></instance>
+    <instance><ID>30</ID><start>846.26</start><end>854.26</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>pas de 360</text></label>
+      <free_text>14:11 Pression</free_text></instance>
+    <instance><ID>31</ID><start>847.59</start><end>855.59</end><code>WZE - Contre-pressing</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>14:12 Pression</free_text></instance>
+    <instance><ID>32</ID><start>855.88</start><end>863.88</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>14:20 Pression</free_text></instance>
+    <instance><ID>33</ID><start>860.32</start><end>868.32</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>2</text></label>
+      <free_text>14:25 Pression</free_text></instance>
+    <instance><ID>34</ID><start>863.34</start><end>871.34</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>14:28 Pression</free_text></instance>
+    <instance><ID>35</ID><start>882.37</start><end>890.37</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>14:47 Pression</free_text></instance>
+    <instance><ID>36</ID><start>1047.49</start><end>1055.49</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>17:32 Pression</free_text></instance>
+    <instance><ID>37</ID><start>1100.28</start><end>1108.28</end><code>WZE - Recuperation</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>18:25 Interception</free_text></instance>
+    <instance><ID>38</ID><start>1197.10</start><end>1205.10</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>20:02 Pression</free_text></instance>
+    <instance><ID>39</ID><start>1206.79</start><end>1214.79</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>20:11 Pression</free_text></instance>
+    <instance><ID>40</ID><start>1248.60</start><end>1256.60</end><code>WZE - Conduite progressive</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>20:53 Conduite (+21 m)</free_text></instance>
+    <instance><ID>41</ID><start>1248.60</start><end>1256.60</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>20:53 Reception (passe de Fabian Ruiz)</free_text></instance>
+    <instance><ID>42</ID><start>1252.48</start><end>1260.48</end><code>WZE - Perte de balle</code>
+      <label><group>Objectif</group><text>Securiser le ballon</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>pas de 360</text></label>
+      <free_text>20:57 Ballon perdu</free_text></instance>
+    <instance><ID>43</ID><start>1253.02</start><end>1261.02</end><code>WZE - Contre-pressing</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>pas de 360</text></label>
+      <free_text>20:58 Pression</free_text></instance>
+    <instance><ID>44</ID><start>1260.84</start><end>1268.84</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>2</text></label>
+      <free_text>21:05 Pression</free_text></instance>
+    <instance><ID>45</ID><start>1282.76</start><end>1290.76</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>2</text></label>
+      <free_text>21:27 Pression</free_text></instance>
+    <instance><ID>46</ID><start>1287.90</start><end>1295.90</end><code>WZE - Recuperation</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>21:32 Interception</free_text></instance>
+    <instance><ID>47</ID><start>1350.52</start><end>1358.52</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>22:35 Pression</free_text></instance>
+    <instance><ID>48</ID><start>1498.50</start><end>1506.50</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>25:03 Pression</free_text></instance>
+    <instance><ID>49</ID><start>1517.55</start><end>1525.55</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>25:22 Reception (passe de Lionel Messi)</free_text></instance>
+    <instance><ID>50</ID><start>1518.58</start><end>1526.58</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>2</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>0</text></label>
+      <free_text>25:23 Passe vers Fabian Ruiz (-3 m)</free_text></instance>
+    <instance><ID>51</ID><start>1538.79</start><end>1546.79</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>2</text></label>
+      <free_text>25:43 Reception (passe de Lionel Messi)</free_text></instance>
+    <instance><ID>52</ID><start>1540.01</start><end>1548.01</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>2</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>0</text></label>
+      <free_text>25:45 Passe vers Nuno Mendes (-2 m)</free_text></instance>
+    <instance><ID>53</ID><start>1549.71</start><end>1557.71</end><code>WZE - Passe qui elimine 2+</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>4</text></label>
+      <free_text>25:54 Passe vers Nuno Mendes (+8 m)</free_text></instance>
+    <instance><ID>54</ID><start>1689.94</start><end>1697.94</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>pas de 360</text></label>
+      <free_text>28:14 Pression</free_text></instance>
+    <instance><ID>55</ID><start>1717.18</start><end>1725.18</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>28:42 Reception (passe de Danilo Pereira)</free_text></instance>
+    <instance><ID>56</ID><start>1718.61</start><end>1726.61</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>2</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>1</text></label>
+      <free_text>28:43 Passe vers Lionel Messi (+4 m)</free_text></instance>
+    <instance><ID>57</ID><start>1746.47</start><end>1754.47</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>2</text></label>
+      <free_text>29:11 Pression</free_text></instance>
+    <instance><ID>58</ID><start>1791.21</start><end>1799.21</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>pas de 360</text></label>
+      <free_text>29:56 Pression</free_text></instance>
+    <instance><ID>59</ID><start>1914.29</start><end>1922.29</end><code>WZE - Contre-pressing</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>31:59 Pression</free_text></instance>
+    <instance><ID>60</ID><start>1915.21</start><end>1923.21</end><code>WZE - Conduite progressive</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>32:00 Conduite (+12 m)</free_text></instance>
+    <instance><ID>61</ID><start>1915.21</start><end>1923.21</end><code>WZE - Recuperation</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>32:00 Duel</free_text></instance>
+    <instance><ID>62</ID><start>1933.05</start><end>1941.05</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>32:18 Reception (passe de Nuno Mendes)</free_text></instance>
+    <instance><ID>63</ID><start>1934.49</start><end>1942.49</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>2</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>0</text></label>
+      <free_text>32:19 Passe vers Vitinha (-1 m)</free_text></instance>
+    <instance><ID>64</ID><start>2025.64</start><end>2033.64</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>33:50 Reception (passe de Danilo Pereira)</free_text></instance>
+    <instance><ID>65</ID><start>2026.74</start><end>2034.74</end><code>WZE - Passe qui elimine 2+</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>2</text></label>
+      <free_text>33:51 Passe vers Fabian Ruiz (+7 m)</free_text></instance>
+    <instance><ID>66</ID><start>2026.74</start><end>2034.74</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>2</text></label>
+      <free_text>33:51 Passe vers Fabian Ruiz (+7 m)</free_text></instance>
+    <instance><ID>67</ID><start>2042.45</start><end>2050.45</end><code>WZE - Recuperation</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>2</text></label>
+      <free_text>34:07 Recuperation</free_text></instance>
+    <instance><ID>68</ID><start>2087.75</start><end>2095.75</end><code>WZE - Contre-pressing</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>34:52 Pression</free_text></instance>
+    <instance><ID>69</ID><start>2284.86</start><end>2292.86</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>38:09 Reception (passe de Lionel Messi)</free_text></instance>
+    <instance><ID>70</ID><start>2287.12</start><end>2295.12</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>0</text></label>
+      <free_text>38:12 Passe vers Vitinha (-2 m)</free_text></instance>
+    <instance><ID>71</ID><start>2397.53</start><end>2405.53</end><code>WZE - Passe qui elimine 2+</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>3</text></label>
+      <free_text>40:02 Passe vers Vitinha (+9 m)</free_text></instance>
+    <instance><ID>72</ID><start>2559.02</start><end>2567.02</end><code>WZE - Passe qui elimine 2+</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>4</text></label>
+      <free_text>42:44 Passe vers Vitinha (+13 m)</free_text></instance>
+    <instance><ID>73</ID><start>2559.02</start><end>2567.02</end><code>WZE - Passe progressive</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>4</text></label>
+      <free_text>42:44 Passe vers Vitinha (+13 m)</free_text></instance>
+    <instance><ID>74</ID><start>2587.29</start><end>2595.29</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>43:12 Reception (passe de Nordi Mukiele)</free_text></instance>
+    <instance><ID>75</ID><start>2590.89</start><end>2598.89</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>pas de 360</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>pas de 360</text></label>
+      <free_text>43:15 Passe vers Vitinha (-8 m)</free_text></instance>
+    <instance><ID>76</ID><start>2646.63</start><end>2654.63</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>1MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>2</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>0</text></label>
+      <free_text>44:11 Passe vers Sergio Ramos (-4 m)</free_text></instance>
+    <instance><ID>77</ID><start>3619.87</start><end>3627.87</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>45:12 Reception (passe de Marquinhos)</free_text></instance>
+    <instance><ID>78</ID><start>3621.90</start><end>3629.90</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>0</text></label>
+      <free_text>45:14 Passe vers Sergio Ramos (-14 m)</free_text></instance>
+    <instance><ID>79</ID><start>3664.47</start><end>3672.47</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>45:56 Reception (passe de Fabian Ruiz)</free_text></instance>
+    <instance><ID>80</ID><start>3665.37</start><end>3673.37</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>0</text></label>
+      <free_text>45:57 Passe vers Sergio Ramos (-4 m)</free_text></instance>
+    <instance><ID>81</ID><start>3805.52</start><end>3813.52</end><code>WZE - Passe non aboutie</code>
+      <label><group>Objectif</group><text>Securiser le ballon</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>3</text></label>
+      <label><group>Resultat</group><text>Ratee</text></label>
+      <label><group>Adversaires elimines (360)</group><text>8</text></label>
+      <free_text>48:18 Passe (+16 m)</free_text></instance>
+    <instance><ID>82</ID><start>3805.52</start><end>3813.52</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>3</text></label>
+      <label><group>Resultat</group><text>Ratee</text></label>
+      <label><group>Adversaires elimines (360)</group><text>8</text></label>
+      <free_text>48:18 Passe (+16 m)</free_text></instance>
+    <instance><ID>83</ID><start>3846.88</start><end>3854.88</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>48:59 Reception (passe de Sergio Ramos)</free_text></instance>
+    <instance><ID>84</ID><start>3848.65</start><end>3856.65</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>0</text></label>
+      <free_text>49:01 Passe vers Marquinhos (+1 m)</free_text></instance>
+    <instance><ID>85</ID><start>3891.00</start><end>3899.00</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>pas de 360</text></label>
+      <free_text>49:43 Reception (passe de Vitinha)</free_text></instance>
+    <instance><ID>86</ID><start>3893.78</start><end>3901.78</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>pas de 360</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>pas de 360</text></label>
+      <free_text>49:46 Passe vers Marquinhos (-7 m)</free_text></instance>
+    <instance><ID>87</ID><start>3909.30</start><end>3917.30</end><code>WZE - Passe qui elimine 2+</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>4</text></label>
+      <free_text>50:01 Passe vers Fabian Ruiz (+10 m)</free_text></instance>
+    <instance><ID>88</ID><start>3909.30</start><end>3917.30</end><code>WZE - Passe progressive</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>4</text></label>
+      <free_text>50:01 Passe vers Fabian Ruiz (+10 m)</free_text></instance>
+    <instance><ID>89</ID><start>3932.63</start><end>3940.63</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>50:25 Pression</free_text></instance>
+    <instance><ID>90</ID><start>3974.79</start><end>3982.79</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>51:07 Reception (passe de Vitinha)</free_text></instance>
+    <instance><ID>91</ID><start>3975.65</start><end>3983.65</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>0</text></label>
+      <free_text>51:08 Passe vers Danilo Pereira (+0 m)</free_text></instance>
+    <instance><ID>92</ID><start>4123.68</start><end>4131.68</end><code>WZE - Recuperation</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>53:36 Recuperation</free_text></instance>
+    <instance><ID>93</ID><start>4229.54</start><end>4237.54</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>55:22 Reception (passe de Nuno Mendes)</free_text></instance>
+    <instance><ID>94</ID><start>4231.35</start><end>4239.35</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>0</text></label>
+      <free_text>55:23 Passe vers Sergio Ramos (-7 m)</free_text></instance>
+    <instance><ID>95</ID><start>4306.84</start><end>4314.84</end><code>WZE - Passe qui elimine 2+</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>3</text></label>
+      <free_text>56:39 Passe vers Nuno Mendes (+10 m)</free_text></instance>
+    <instance><ID>96</ID><start>4313.16</start><end>4321.16</end><code>WZE - Passe qui elimine 2+</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>2</text></label>
+      <free_text>56:45 Passe vers Fabian Ruiz (+10 m)</free_text></instance>
+    <instance><ID>97</ID><start>4584.92</start><end>4592.92</end><code>WZE - Passe progressive</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>1</text></label>
+      <free_text>61:17 Passe vers Marquinhos (+10 m)</free_text></instance>
+    <instance><ID>98</ID><start>4942.95</start><end>4950.95</end><code>WZE - Passe qui elimine 2+</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>3</text></label>
+      <free_text>67:15 Passe vers Lionel Messi (+9 m)</free_text></instance>
+    <instance><ID>99</ID><start>4970.24</start><end>4978.24</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>67:42 Pression</free_text></instance>
+    <instance><ID>100</ID><start>4985.27</start><end>4993.27</end><code>WZE - Conduite progressive</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>67:57 Conduite (+52 m)</free_text></instance>
+    <instance><ID>101</ID><start>4985.27</start><end>4993.27</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>67:57 Reception (passe de Fabian Ruiz)</free_text></instance>
+    <instance><ID>102</ID><start>5164.15</start><end>5172.15</end><code>WZE - Pression</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>70:56 Pression</free_text></instance>
+    <instance><ID>103</ID><start>5263.43</start><end>5271.43</end><code>WZE - Passe qui elimine 2+</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>4</text></label>
+      <free_text>72:35 Passe vers Vitinha (+14 m)</free_text></instance>
+    <instance><ID>104</ID><start>5263.43</start><end>5271.43</end><code>WZE - Passe progressive</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>4</text></label>
+      <free_text>72:35 Passe vers Vitinha (+14 m)</free_text></instance>
+    <instance><ID>105</ID><start>5308.31</start><end>5316.31</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>73:20 Reception (passe de Fabian Ruiz)</free_text></instance>
+    <instance><ID>106</ID><start>5309.46</start><end>5317.46</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>0</text></label>
+      <free_text>73:21 Passe vers Vitinha (-2 m)</free_text></instance>
+    <instance><ID>107</ID><start>5323.85</start><end>5331.85</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>73:36 Reception (passe de Lionel Messi)</free_text></instance>
+    <instance><ID>108</ID><start>5378.40</start><end>5386.40</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>74:30 Reception (passe de Sergio Ramos)</free_text></instance>
+    <instance><ID>109</ID><start>5498.12</start><end>5506.12</end><code>WZE - Passe qui elimine 2+</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>2</text></label>
+      <free_text>76:30 Passe vers Fabian Ruiz (+5 m)</free_text></instance>
+    <instance><ID>110</ID><start>5523.65</start><end>5531.65</end><code>WZE - Conduite progressive</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>76:56 Conduite (+10 m)</free_text></instance>
+    <instance><ID>111</ID><start>5527.35</start><end>5535.35</end><code>WZE - Passe qui elimine 2+</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>3</text></label>
+      <free_text>76:59 Passe vers Kylian Mbappe (+10 m)</free_text></instance>
+    <instance><ID>112</ID><start>5527.35</start><end>5535.35</end><code>WZE - Passe progressive</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>3</text></label>
+      <free_text>76:59 Passe vers Kylian Mbappe (+10 m)</free_text></instance>
+    <instance><ID>113</ID><start>5603.23</start><end>5611.23</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>78:15 Reception (passe de Fabian Ruiz)</free_text></instance>
+    <instance><ID>114</ID><start>5606.19</start><end>5614.19</end><code>WZE - Passe non aboutie</code>
+      <label><group>Objectif</group><text>Securiser le ballon</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Ratee</text></label>
+      <label><group>Adversaires elimines (360)</group><text>0</text></label>
+      <free_text>78:18 Passe vers Vitinha (+1 m)</free_text></instance>
+    <instance><ID>115</ID><start>5606.19</start><end>5614.19</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Ratee</text></label>
+      <label><group>Adversaires elimines (360)</group><text>0</text></label>
+      <free_text>78:18 Passe vers Vitinha (+1 m)</free_text></instance>
+    <instance><ID>116</ID><start>5631.46</start><end>5639.46</end><code>WZE - Passe qui elimine 2+</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>3</text></label>
+      <free_text>78:43 Passe vers Vitinha (+7 m)</free_text></instance>
+    <instance><ID>117</ID><start>5657.06</start><end>5665.06</end><code>WZE - Passe qui elimine 2+</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>2</text></label>
+      <free_text>79:09 Passe vers Vitinha (+7 m)</free_text></instance>
+    <instance><ID>118</ID><start>5658.80</start><end>5666.80</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>79:11 Reception (passe de Vitinha)</free_text></instance>
+    <instance><ID>119</ID><start>5659.41</start><end>5667.41</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>0</text></label>
+      <free_text>79:11 Passe vers Danilo Pereira (-6 m)</free_text></instance>
+    <instance><ID>120</ID><start>5738.60</start><end>5746.60</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>80:31 Reception (passe de Danilo Pereira)</free_text></instance>
+    <instance><ID>121</ID><start>5739.52</start><end>5747.52</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>0</text></label>
+      <free_text>80:32 Passe vers Fabian Ruiz (-2 m)</free_text></instance>
+    <instance><ID>122</ID><start>5759.90</start><end>5767.90</end><code>WZE - Recuperation</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers offensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>80:52 Recuperation</free_text></instance>
+    <instance><ID>123</ID><start>5768.55</start><end>5776.55</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>81:01 Reception (passe de Carlos Soler)</free_text></instance>
+    <instance><ID>124</ID><start>5770.20</start><end>5778.20</end><code>WZE - Passe qui elimine 2+</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>2</text></label>
+      <free_text>81:02 Passe vers Fabian Ruiz (+5 m)</free_text></instance>
+    <instance><ID>125</ID><start>5770.20</start><end>5778.20</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>2</text></label>
+      <free_text>81:02 Passe vers Fabian Ruiz (+5 m)</free_text></instance>
+    <instance><ID>126</ID><start>5789.18</start><end>5797.18</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>81:21 Reception (passe de Carlos Soler)</free_text></instance>
+    <instance><ID>127</ID><start>5790.35</start><end>5798.35</end><code>WZE - Passe sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers median</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>1</text></label>
+      <free_text>81:22 Passe vers Fabian Ruiz (+1 m)</free_text></instance>
+    <instance><ID>128</ID><start>5855.10</start><end>5863.10</end><code>WZE - Reception sous pression</code>
+      <label><group>Objectif</group><text>Resister a la pression</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Oui</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Couloir gauche</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <free_text>82:27 Reception (passe de El Chadaille Bitshiabu)</free_text></instance>
+    <instance><ID>129</ID><start>5859.78</start><end>5867.78</end><code>WZE - Contre-pressing</code>
+      <label><group>Objectif</group><text>Presser et recuperer</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Axe</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>1</text></label>
+      <free_text>82:32 Pression</free_text></instance>
+    <instance><ID>130</ID><start>6006.75</start><end>6014.75</end><code>WZE - Passe qui elimine 2+</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>4</text></label>
+      <free_text>84:59 Passe vers Vitinha (+22 m)</free_text></instance>
+    <instance><ID>131</ID><start>6006.75</start><end>6014.75</end><code>WZE - Passe progressive</code>
+      <label><group>Objectif</group><text>Progresser</text></label>
+      <label><group>Periode</group><text>2MT</text></label>
+      <label><group>Role</group><text>Center Defensive Midfield</text></label>
+      <label><group>Sous pression</group><text>Non</text></label>
+      <label><group>Zone</group><text>Tiers defensif</text></label>
+      <label><group>Couloir</group><text>Couloir droit</text></label>
+      <label><group>Adversaires a moins de 5 m</group><text>0</text></label>
+      <label><group>Resultat</group><text>Reussie</text></label>
+      <label><group>Adversaires elimines (360)</group><text>4</text></label>
+      <free_text>84:59 Passe vers Vitinha (+22 m)</free_text></instance>
+  </ALL_INSTANCES>
+  <ROWS>
+    <row><sort_order>1</sort_order><code>WZE - Passe progressive</code><R>11822</R><G>34438</G><B>57054</B></row>
+    <row><sort_order>2</sort_order><code>WZE - Passe qui elimine 2+</code><R>6682</R><G>21074</G><B>30326</B></row>
+    <row><sort_order>3</sort_order><code>WZE - Conduite progressive</code><R>5911</R><G>42405</G><B>35209</B></row>
+    <row><sort_order>4</sort_order><code>WZE - Passe cle</code><R>65535</R><G>65535</G><B>65535</B></row>
+    <row><sort_order>5</sort_order><code>WZE - Reception sous pression</code><R>56026</R><G>10537</G><B>7196</B></row>
+    <row><sort_order>6</sort_order><code>WZE - Passe sous pression</code><R>36494</R><G>17476</G><B>44461</B></row>
+    <row><sort_order>7</sort_order><code>WZE - Pression</code><R>61937</R><G>50372</G><B>3855</B></row>
+    <row><sort_order>8</sort_order><code>WZE - Contre-pressing</code><R>62451</R><G>40092</G><B>4626</B></row>
+    <row><sort_order>9</sort_order><code>WZE - Recuperation</code><R>10023</R><G>44718</G><B>24672</B></row>
+    <row><sort_order>10</sort_order><code>WZE - Perte de balle</code><R>32639</R><G>35980</G><B>36237</B></row>
+    <row><sort_order>11</sort_order><code>WZE - Passe non aboutie</code><R>13364</R><G>18761</G><B>24158</B></row>
+  </ROWS>
+</file>
