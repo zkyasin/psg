@@ -1,77 +1,2202 @@
-/* Thème commun aux pages : esprit « site de club ».
-   Bleu nuit et rouge, titres en capitales italiques très grasses, cartes à coin coupé.
-   Polices libres (Google Fonts) : Barlow Semi Condensed pour les titres, Barlow pour le texte. */
+/* Studio J+1 · thème commun.
+
+   Système de design « club », inspiré du design global de psg.fr sans le copier : aucun logo,
+   écusson ni photo de club, aucune police propriétaire. Ce qu'on en garde :
+   - une page blanche, encadrée de marine en haut (ouverture + bandeau) et en bas (pied de page) ;
+   - des capitales italiques pour tout ce qui parle (titres, boutons, liens d'action), des petites
+     capitales droites pour les étiquettes, du romain en casse normale pour le texte de lecture ;
+   - des angles droits partout ; une seule forme, le coin bas-droit coupé à 45° (24 px) ;
+   - le rouge réservé à l'action principale, le bleu Paris en petits carrés d'accent, le gris
+     uniquement dans les cartes ; aucun dégradé coloré, seulement des voiles marine.
+
+   Polices libres (Google Fonts), substituts des polices Virage :
+   - Barlow Semi Condensed : rôle « Narrow » (titres, boutons, étiquettes) ;
+   - Barlow Condensed : rôle « Condensed » (titres sur image, noms d'équipe, scores) ;
+   - Archivo en largeur 125 % : rôle « Wide » (navigation, intertitres) ;
+   - pile système : texte courant.
+
+   Tout vit dans la couche « theme » : une règle de page (site.css, fiche.css, maquette.css),
+   écrite hors couche, l'emporte toujours, quelle que soit sa spécificité.
+   Le mode d'emploi (principes, composants, plan des pages) est dans DESIGN.md. */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700;1,800&display=swap');
+
+@layer theme {
+
+/* =========================================================================================
+   1. Jetons
+   ========================================================================================= */
 
 :root {
-  --night: #0a1730;     /* fonds sombres */
-  --night-2: #12254a;   /* surfaces sur fond sombre */
-  --blue: #004170;      /* bleu principal */
-  --blue-2: #1d4f91;    /* bleu secondaire, repères */
-  --red: #da291c;       /* rouge d'accent */
-  --white: #ffffff;
-  --paper: #f2f4f7;     /* fonds clairs */
-  --card: #ffffff;
-  --line: #dbe1ea;
-  --ink: #0a1730;       /* texte sur fond clair */
-  --ink-2: #33415c;
-  --muted: #6b7a93;
-  --on-dark: rgba(255, 255, 255, .78);
-  --on-dark-muted: rgba(255, 255, 255, .55);
+  /* Palette : valeurs RVB de psg.fr, mêmes rôles. */
+  --navy: #0e1b36;            /* fonds sombres : ouverture, bandeau, pied de page */
+  --ink: #141428;             /* texte principal sur clair */
+  --black: #000;              /* noms d'équipe, scores, heures */
+  --white: #fff;
+  --paris-blue: #004070;      /* petits carrés d'accent (menu, lecture, page courante) */
+  --paris-red: #e30613;       /* action principale, et rien d'autre */
+  --paris-red-dark: #8a1002;  /* survol du rouge */
+  --slate: #232841;           /* bouton secondaire, durée des pastilles */
+  --slate-hover: #0f3755;
+  --link-blue: #004f91;       /* liens dans le texte, barre du menu mobile */
+  --gold: #ceab5d;            /* défini, non utilisé */
+  --neutral-2: #fafbfc;
+  --neutral-5: #f2f5f8;       /* cartes, boîtes, flèches, pastilles */
+  --neutral-10: #e6ecf1;      /* filets, survol des entrées de menu */
+  --neutral-13: #dee6ec;      /* survol des cartes */
+  --neutral-20: #ccd9e2;      /* texte secondaire sur sombre, bordures */
+  --neutral-40: #99b3c6;      /* titres du pied de page, étiquette encadrée */
+  --neutral-60: #4f6f87;      /* texte secondaire sur clair, chevrons */
+  --neutral-80: #6a8fab;
+  --success: #28b32d;
+  --success-dark: #156018;
+  --warning: #de2c21;
+
+  /* Rôles de contexte : clair par défaut, inversés par .on-dark (voir § 3). */
+  --fg: var(--ink);
+  --fg-2: var(--neutral-60);
+  --fg-3: var(--neutral-40);
+  --fg-strong: var(--black);
+  --surface: var(--white);
+  --surface-2: var(--neutral-5);
+  --surface-2-hover: var(--neutral-13);
+  --rule: var(--neutral-10);
+  --rule-strong: var(--neutral-20);
+  --track: rgb(20 20 40 / .1);
+  --tag-bg: var(--neutral-40);
+  --tag-fg: var(--black);
+  --link-hover: var(--ink);
+  --focus: var(--paris-blue);
+
+  /* Données : Warren et le match analysé en bleu Paris, les repères pros en gris bleu,
+     le point à travailler en rouge. */
+  --viz-focus: var(--paris-blue);
+  --viz-focus-2: var(--neutral-80);
+  --viz-ref: var(--neutral-40);
+  --viz-alert: var(--paris-red);
+  --viz-track: var(--neutral-10);
+  --pitch-grass: #226b42;
+
+  /* Voiles (ouverture et cartes sur image) : marine ou encre vers le transparent. */
+  --veil-card: linear-gradient(0deg, rgb(20 20 40) 0%, rgb(20 20 40 / 0) 75%);
+  --veil-tile: linear-gradient(0deg, rgb(20 20 40) 0%, rgb(20 20 40 / .55) 30%, rgb(20 20 40 / 0) 62%);
+  --overlay: rgb(20 20 40 / .7);
+
+  /* Polices. */
+  --font-narrow: 'Barlow Semi Condensed', 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif;
+  --font-condensed: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif;
+  --font-wide: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --wide: 125%;               /* largeur de l'axe wdth d'Archivo pour le rôle « Wide » */
+
+  /* Échelle typographique : valeurs mobiles ici, desktop à partir de 1024 px. */
+  --fs-hero: 34px;            /* H1 de l'ouverture : passe à 56 px dès 720 px */
+  --fs-display-1: 48px;
+  --fs-display-2: 40px;
+  --fs-key: 96px;             /* grand chiffre clé */
+  --fs-h1: 34px;
+  --fs-h2: 28px;
+  --fs-h3: 22px;              /* titres de section */
+  --fs-h4: 17px;
+  --fs-t1: 48px;
+  --fs-t2: 40px;              /* titre de bannière */
+  --fs-t3: 32px;              /* titre sur image */
+  --fs-t4: 28px;              /* noms d'équipe, scores */
+  --fs-sub-1: 20px;
+  --fs-sub-2: 15px;           /* intertitre Wide */
+  --fs-intro: 18px;           /* chapô */
+  --fs-paragraph: 15px;       /* paragraphe long, interligne 1,7 */
+  --fs-body-3: 15px;
+  --fs-body-4: 13px;          /* titres de vignette */
+  --fs-body-5: 11px;          /* liens du pied de page, descriptions de tuile */
+  --fs-body-6: 11px;          /* horodatages */
+  --fs-button-1: 15px;
+  --fs-button-2: 13px;
+  --fs-overline-1: 14px;
+  --fs-overline-2: 11px;
+  --fs-nav: 12px;
+  --fs-link-card: 13px;       /* lien bas des cartes de match */
+  --lh-100: 1;
+  --lh-110: 1.1;
+  --lh-120: 1.2;
+  --lh-130: 1.3;
+  --lh-170: 1.7;
+  --ls-none: 0;
+  --ls-tight: .15px;
+  --ls-normal: .5px;
+  --ls-wide: 1px;
+  --ls-headline: .15px;       /* .5px en desktop */
+
+  /* Espacements. */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 56px;
+  --space-4xl: 72px;
+  --space-5xl: 96px;
+  --space-psg: 86px;
+
+  /* Mise en page. */
+  --container-max: 1268px;    /* colonne utile ; 1440 px avec les marges de 86 px */
+  --gutter-page: 16px;        /* 24 px dès 720 px, 86 px dès 1280 px */
+  --grid-gap: 12px;           /* gouttière de la grille de 12 colonnes ; 32 px dès 1024 px */
+  --header-h: 56px;           /* 70 px dès 1024 px */
+  --section-py: 32px;         /* rythme vertical des modules ; 72 px dès 1024 px */
+  --title-gap: 32px;          /* titre de section → contenu ; 40 px dès 1024 px */
+  --cut: 24px;                /* coin coupé */
+
+  /* Mouvement. */
+  --ease-standard: cubic-bezier(.3, 0, 0, 1);
+  --ease-in-out: cubic-bezier(.4, 0, .2, 1);
+  --ease-reveal: cubic-bezier(.9, 0, .1, 1);
+  --dur-instant: 25ms;
+  --dur-short-1: 100ms;
+  --dur-short-2: 150ms;
+  --dur-medium-1: 300ms;
+  --dur-medium-2: 500ms;
+  --dur-medium-3: 750ms;
+  --dur-long: 1s;
+
+  /* Ombres : une seule pour l'en-tête, une ombre bleutée pour les flèches. */
+  --shadow-header: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);
+  --shadow-arrow: 0 8px 20px rgb(15 49 80 / .3);
+
+  /* Icônes au trait (masques : elles prennent la couleur du texte). */
+  --icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 5.5l6.5 6.5L9 18.5' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E");
+  --icon-chevron-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15 5.5L8.5 12l6.5 6.5' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E");
+  --icon-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 6.5h17M3.5 12h17M3.5 17.5h17' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E");
+  --icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 5.5l13 13M18.5 5.5l-13 13' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E");
+  --icon-play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15l12-7.5z' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --icon-download: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.5v11.5M6.5 9.5L12 15l5.5-5.5M4.5 19.5h15' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E");
+  --icon-doc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 2.75h9l4 4v14.5h-13zM14.5 2.75v4h4M8.5 11.5h7M8.5 14.5h7M8.5 17.5h4.5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+  --icon-print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 9V3.25h11V9M6.5 17.5h-3V9h17v8.5h-3M6.5 14h11v6.75h-11z' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+  --icon-cube: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.75l8.25 4.5v9.5L12 21.25l-8.25-4.5v-9.5zM3.75 7.25L12 11.75l8.25-4.5M12 11.75v9.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --icon-external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 5.5h9.5V15M18.5 5.5L6 18' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E");
+  /* Filigrane des cartes de match : rond central et ligne médiane, à la place d'un logo de compétition. */
+  --icon-pitch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23000' stroke-width='5'%3E%3Ccircle cx='50' cy='50' r='34'/%3E%3Cpath d='M50 0v100'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='6'/%3E%3C/svg%3E");
+  /* Triangle de lecture blanc des pastilles de durée (image : couleur fixe). */
+  --img-play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.75 1.75v8.5L9.75 6z' fill='none' stroke='%23fff' stroke-width='1.25' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  /* Anciens noms, encore lus par site.css, fiche.css et maquette.css. */
+  --night: var(--navy);
+  --night-2: var(--slate);
+  --blue: var(--paris-blue);
+  --blue-2: var(--link-blue);
+  --red: var(--paris-red);
+  --paper: var(--neutral-5);
+  --card: var(--white);
+  --line: var(--neutral-20);
+  --ink-2: var(--neutral-60);
+  --muted: var(--neutral-60);
+  --on-dark: var(--neutral-20);
+  --on-dark-muted: var(--neutral-40);
   --grass: #1f5d3a;
-  --head: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
-  --body: Barlow, 'Helvetica Neue', Arial, sans-serif;
-  --cut: 16px;
+  --head: var(--font-narrow);
+  --body: var(--font-body);
 }
 
-/* Titres « club » : capitales italiques très grasses. */
+@media (min-width: 720px) {
+  :root {
+    --fs-hero: 56px;
+    --gutter-page: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --fs-display-1: 96px;
+    --fs-display-2: 72px;
+    --fs-key: 186px;
+    --fs-h1: 56px;
+    --fs-h2: 40px;
+    --fs-h3: 28px;
+    --fs-h4: 20px;
+    --fs-t1: 64px;
+    --fs-t2: 48px;
+    --fs-t3: 40px;
+    --fs-t4: 32px;
+    --fs-sub-1: 24px;
+    --fs-sub-2: 17px;
+    --fs-intro: 22px;
+    --fs-paragraph: 17px;
+    --fs-body-3: 17px;
+    --fs-body-4: 15px;
+    --fs-body-5: 13px;
+    --fs-link-card: 15px;
+    --ls-headline: .5px;
+    --grid-gap: 32px;
+    --header-h: 70px;
+    --section-py: 72px;
+    --title-gap: 40px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root { --gutter-page: 86px; }
+}
+
+/* =========================================================================================
+   2. Base
+   ========================================================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--header-h);
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  color: var(--ink);
+  background: var(--white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+:where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd) {
+  margin: 0;
+}
+
+:where(img, svg, video, canvas, iframe) {
+  max-width: 100%;
+}
+
+:where(img) {
+  height: auto;
+}
+
+:where(a) {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+:where(button) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: var(--white);
+  background: var(--paris-blue);
+}
+
+/* Lecture d'écran seulement. */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================================================
+   3. Contextes clair et sombre
+   Tout composant posé sur marine, sur bleu Paris ou sur image lit ces rôles inversés.
+   ========================================================================================= */
+
+.on-dark,
+.band.dark,
+.opening,
+.banner,
+.feature,
+.tile,
+.site-foot {
+  --fg: var(--white);
+  --fg-2: var(--neutral-20);
+  --fg-3: var(--neutral-40);
+  --fg-strong: var(--white);
+  --surface: var(--navy);
+  --surface-2: rgb(255 255 255 / .08);
+  --surface-2-hover: rgb(255 255 255 / .14);
+  --rule: rgb(255 255 255 / .12);
+  --rule-strong: rgb(255 255 255 / .24);
+  --track: rgb(255 255 255 / .1);
+  --tag-bg: var(--white);
+  --tag-fg: var(--navy);
+  --link-hover: var(--white);
+  --focus: var(--white);
+  color: var(--fg);
+}
+
+.on-light,
+.fixture {
+  --fg: var(--ink);
+  --fg-2: var(--neutral-60);
+  --fg-3: var(--neutral-40);
+  --fg-strong: var(--black);
+  --surface: var(--white);
+  --surface-2: var(--neutral-5);
+  --surface-2-hover: var(--neutral-13);
+  --rule: var(--neutral-10);
+  --rule-strong: var(--neutral-20);
+  --track: rgb(20 20 40 / .1);
+  --tag-bg: var(--neutral-40);
+  --tag-fg: var(--black);
+  --link-hover: var(--ink);
+  --focus: var(--paris-blue);
+  color: var(--fg);
+}
+
+/* =========================================================================================
+   4. Typographie
+   ========================================================================================= */
+
+/* Titre « club » sans taille imposée (ancien nom, conservé) : Narrow 800 italique, capitales. */
 .display {
-  font-family: var(--head);
+  font-family: var(--font-narrow);
   font-weight: 800;
   font-style: italic;
   text-transform: uppercase;
-  letter-spacing: -.005em;
-  line-height: .95;
+  letter-spacing: var(--ls-headline);
+  line-height: var(--lh-120);
 }
 
-/* Étiquette encadrée, comme les catégories des cartes de match. */
-.tag {
+.headline-1,
+.headline-2,
+.headline-3,
+.headline-4,
+.display-1,
+.display-2 {
+  margin: 0;
+  font-family: var(--font-narrow);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-headline);
+  line-height: var(--lh-120);
+  overflow-wrap: break-word;
+}
+
+.headline-1 { font-size: var(--fs-h1); }            /* titre de page : 56 / 34 */
+.headline-2 { font-size: var(--fs-h2); }            /* titre de mise en avant : 40 / 28 */
+.headline-3 { font-size: var(--fs-h3); }            /* titre de section : 28 / 22 */
+.headline-4 { font-size: var(--fs-h4); }            /* petit titre : 20 / 17 */
+.display-1 { font-size: var(--fs-display-1); line-height: var(--lh-100); letter-spacing: 0; }
+.display-2 { font-size: var(--fs-display-2); line-height: var(--lh-100); letter-spacing: 0; }
+
+/* Titres sur image, noms d'équipe, scores : Condensed 700 italique. */
+.title-1,
+.title-2,
+.title-3,
+.title-4 {
+  margin: 0;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-normal);
+  line-height: var(--lh-110);
+  overflow-wrap: break-word;
+}
+
+.title-1 { font-size: var(--fs-t1); }
+.title-2 { font-size: var(--fs-t2); }               /* bannière : 48 / 40 */
+.title-3 { font-size: var(--fs-t3); }               /* titre sur image : 40 / 32 */
+.title-4 { font-size: var(--fs-t4); line-height: var(--lh-100); }   /* équipe, score : 32 / 28 */
+
+/* Grand chiffre clé : Narrow 800 italique, interligne 1. */
+.bignum {
+  font-family: var(--font-narrow);
+  font-weight: 800;
+  font-style: italic;
+  line-height: var(--lh-100);
+  letter-spacing: 0;
+  font-variant-numeric: lining-nums;
+}
+
+.bignum.key { font-size: var(--fs-key); }
+
+/* Intertitre Wide : capitales droites (« THE SQUAD », « THE MATCH »). */
+.subheading {
+  margin: 0;
+  font-family: var(--font-wide);
+  font-stretch: var(--wide);
+  font-weight: 700;
+  font-size: var(--fs-sub-2);
+  line-height: var(--lh-120);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.subheading.lg { font-size: var(--fs-sub-1); }
+
+/* Étiquette de catégorie (overline) : capitales droites, sans fond. */
+.overline {
+  margin: 0;
+  font-family: var(--font-narrow);
+  font-weight: 600;
+  font-style: normal;
+  font-size: var(--fs-overline-2);
+  line-height: var(--lh-100);
+  letter-spacing: var(--ls-normal);
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+.overline.lg { font-size: var(--fs-overline-1); }
+
+/* Texte de lecture : romain, casse normale. */
+.paragraph {
+  font-size: var(--fs-paragraph);
+  line-height: var(--lh-170);
+  letter-spacing: var(--ls-tight);
+}
+
+.paragraph-intro {
+  font-size: var(--fs-intro);
+  line-height: var(--lh-170);
+  letter-spacing: var(--ls-tight);
+}
+
+.subtitle {
+  font-size: var(--fs-paragraph);
+  line-height: var(--lh-170);
+  letter-spacing: var(--ls-tight);
+  color: var(--fg-2);
+}
+
+.body-3 {
+  font-size: var(--fs-body-3);
+  line-height: var(--lh-130);
+  letter-spacing: var(--ls-tight);
+}
+
+/* Titre de vignette : 600, coupé à 3 lignes. */
+.card-title {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-body-4);
+  line-height: var(--lh-130);
+  letter-spacing: var(--ls-tight);
+  color: var(--fg);
+}
+
+.timestamp {
+  margin: 0;
+  font-size: var(--fs-body-6);
+  line-height: var(--lh-130);
+  letter-spacing: var(--ls-tight);
+  color: var(--fg-2);
+}
+
+.nav-label {
+  font-family: var(--font-wide);
+  font-stretch: var(--wide);
+  font-weight: 600;
+  font-size: var(--fs-nav);
+  line-height: var(--lh-100);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+/* =========================================================================================
+   5. Mise en page
+   ========================================================================================= */
+
+/* Colonne utile : 1268 px au plus, marges de 16 / 24 / 86 px. */
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--gutter-page));
+  margin-inline: auto;
+  padding-inline: var(--gutter-page);
+}
+
+/* Module : 72 px de rythme vertical en desktop, 32 px en mobile. Blanc par défaut. */
+.band {
+  position: relative;
+  padding-block: var(--section-py);
+  color: var(--fg);
+  background: var(--surface);
+}
+
+.band.dark { background: var(--navy); }
+.band.soft { background: var(--neutral-5); }
+.band.tight { padding-block: var(--space-xl); }
+.band.flush-top { padding-top: 0; }
+.band.flush-bottom { padding-bottom: 0; }
+
+/* Grille de 12 colonnes : 32 px de gouttière en desktop, 12 px en mobile. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-2xl) var(--grid-gap);
+}
+
+.grid > * { grid-column: span 12; min-width: 0; }
+.grid > .m-span-6 { grid-column: span 6; }
+
+@media (min-width: 1024px) {
+  .grid > .span-3 { grid-column: span 3; }
+  .grid > .span-4 { grid-column: span 4; }
+  .grid > .span-5 { grid-column: span 5; }
+  .grid > .span-6 { grid-column: span 6; }
+  .grid > .span-7 { grid-column: span 7; }
+  .grid > .span-8 { grid-column: span 8; }
+  .grid > .span-9 { grid-column: span 9; }
+}
+
+/* Carrousel (rail) : part du bord de la colonne, déborde jusqu'au bord de l'écran,
+   défile dans son propre conteneur. La page ne défile jamais en largeur. */
+.rail {
+  --rail-item: 220px;
+  --rail-gap: var(--space-md);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--rail-item);
+  gap: var(--rail-gap);
+  margin-inline: calc(-1 * var(--gutter-page));
+  padding-inline: var(--gutter-page);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter-page);
+  scrollbar-width: none;
+}
+
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { scroll-snap-align: start; min-width: 0; }
+
+@media (min-width: 1024px) {
+  .rail {
+    --rail-item: 293px;
+    --rail-gap: var(--space-2xl);
+  }
+
+  /* .rail.grid-lg : carrousel en mobile, rangée fixe en desktop (--rail-cols colonnes). */
+  .rail.grid-lg {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(var(--rail-cols, 3), minmax(0, 1fr));
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+}
+
+/* =========================================================================================
+   6. Icônes
+   ========================================================================================= */
+
+.icon {
+  --icon: var(--icon-chevron);
   display: inline-block;
-  padding: 2px 6px 1px;
-  font: 700 11px/1.3 var(--body);
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  border: 1px solid currentColor;
-  border-radius: 2px;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
 }
 
-.tag.red { color: var(--red); }
+.icon.sm { width: 16px; height: 16px; }
+.icon-chevron { --icon: var(--icon-chevron); }
+.icon-back { --icon: var(--icon-chevron-left); }
+.icon-play { --icon: var(--icon-play); }
+.icon-download { --icon: var(--icon-download); }
+.icon-doc { --icon: var(--icon-doc); }
+.icon-print { --icon: var(--icon-print); }
+.icon-cube { --icon: var(--icon-cube); }
+.icon-external { --icon: var(--icon-external); }
+.icon-menu { --icon: var(--icon-menu); }
+.icon-close { --icon: var(--icon-close); }
 
-/* Boutons : rectangles pleins, texte en capitales italiques, chevron. */
-.btn {
+/* =========================================================================================
+   7. Composants
+   ========================================================================================= */
+
+/* ---------- 7.1 Marque : « STUDIO » Condensed italique + « J+1 » Wide, à la même hauteur de capitale. */
+.wordmark {
   display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 20px 11px;
-  font-family: var(--head);
-  font-weight: 800;
+  align-items: baseline;
+  gap: .2em;
+  font-size: 22px;
+  line-height: 1;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wordmark > span {
+  font-family: var(--font-condensed);
+  font-weight: 700;
   font-style: italic;
-  font-size: 15px;
-  letter-spacing: .02em;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+
+.wordmark > b {
+  font-family: var(--font-wide);
+  font-stretch: var(--wide);
+  font-weight: 800;
+  font-size: 1.03em;            /* même hauteur de capitale que « STUDIO » */
+  letter-spacing: -.01em;
+}
+
+/* Grand logotype du pied de page : occupe toute la colonne (« STUDIO J+1 » mesure 4,95 em). */
+.wordmark.xl {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: min(17.6vw, 252px);
+  line-height: .82;
+}
+
+@supports (font-size: 1cqi) {
+  .wordmark.xl { font-size: 20cqi; }
+}
+
+/* ---------- 7.2 Barre de navigation.
+   Blanche, collante, ombre portée (état « défilé » de psg.fr). .is-overlay : transparente sur
+   l'ouverture puis blanche après 96 px de défilement (animation liée au défilement, sans JS ;
+   les navigateurs qui ne la gèrent pas affichent directement la barre blanche). */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-h);
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: var(--shadow-header);
+}
+
+.navbar.is-overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+}
+
+.navbar-in {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xl);
+  height: 100%;
+  padding-left: var(--space-lg);
+}
+
+.navbar .wordmark { font-size: 21px; }
+
+.navbar-links {
+  display: none;
+  align-items: center;
+  gap: var(--space-2xl);
+  height: 100%;
+}
+
+.navbar-links a {
+  font-family: var(--font-wide);
+  font-stretch: var(--wide);
+  font-weight: 600;
+  font-size: var(--fs-nav);
+  line-height: var(--lh-100);
+  letter-spacing: 0;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--white);
-  background: var(--red);
+  white-space: nowrap;
+  transition: opacity var(--dur-medium-1) var(--ease-in-out);
+}
+
+.navbar-links a:hover { opacity: .6; }
+
+.navbar-actions {
+  display: none;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-left: auto;
+}
+
+/* Liens d'action de la barre (façon TICKETS / SHOP) : pastilles grises, angles droits. */
+.navbar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  height: 32px;
+  padding: 0 var(--space-md);
+  font-family: var(--font-narrow);
+  font-weight: 700;
+  font-style: italic;
+  font-size: var(--fs-button-2);
+  line-height: var(--lh-100);
+  letter-spacing: var(--ls-normal);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: inherit;
+  background: var(--neutral-5);
   border: 0;
+  cursor: pointer;
+  transition: background-color var(--dur-short-2) var(--ease-in-out);
+}
+
+.navbar-pill:hover { background: var(--neutral-13); }
+.navbar-pill.primary { color: var(--white); background: var(--paris-red); }
+.navbar-pill.primary:hover { background: var(--paris-red-dark); }
+
+/* Menu mobile : <details class="navbar-menu"><summary aria-label="Menu"></summary><nav>…</nav></details>.
+   Le carré de 56 px, collé au bord droit, est bleu Paris avec une icône blanche. */
+.navbar-menu {
+  height: 100%;
+  margin-left: auto;
+}
+
+.navbar-menu > summary {
+  display: grid;
+  place-items: center;
+  width: var(--header-h);
+  height: var(--header-h);
+  list-style: none;
+  color: var(--white);
+  background: var(--paris-blue);
   cursor: pointer;
 }
 
-.btn::after { content: '›'; font-size: 22px; line-height: 0; }
-.btn:hover { filter: brightness(1.08); }
-.btn.blue { background: var(--blue); }
-.btn.line { color: inherit; background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
-.btn.no-chevron::after { content: none; }
+.navbar-menu > summary::-webkit-details-marker { display: none; }
 
-/* Coin coupé en bas à droite, la signature des cartes. */
+.navbar-menu > summary::before {
+  content: '';
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  -webkit-mask: var(--icon-menu) center / contain no-repeat;
+  mask: var(--icon-menu) center / contain no-repeat;
+}
+
+.navbar-menu[open] > summary::before {
+  -webkit-mask-image: var(--icon-close);
+  mask-image: var(--icon-close);
+}
+
+.navbar-menu > nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: grid;
+  gap: var(--space-sm);
+  max-height: calc(100dvh - var(--header-h));
+  padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+  overflow-y: auto;
+  color: var(--ink);
+  background: var(--white);
+  /* Voile sur le reste de la page, rogné au-dessus du panneau. */
+  box-shadow: 0 0 0 100vmax var(--overlay);
+  clip-path: inset(0 0 -100vmax 0);
+}
+
+.navbar-menu > nav a:not(.navbar-pill) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 var(--space-lg);
+  font-family: var(--font-wide);
+  font-stretch: var(--wide);
+  font-weight: 600;
+  font-size: var(--fs-nav);
+  line-height: var(--lh-100);
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background-color var(--dur-short-2) var(--ease-in-out);
+}
+
+.navbar-menu > nav a:not(.navbar-pill)::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: var(--neutral-60);
+  -webkit-mask: var(--icon-chevron) center / contain no-repeat;
+  mask: var(--icon-chevron) center / contain no-repeat;
+}
+
+.navbar-menu > nav a:not(.navbar-pill):hover { background: var(--neutral-10); }
+
+/* Rangée d'actions en tête du menu mobile (façon TICKETS | SHOP) : deux moitiés bleues. */
+.navbar-menu .menu-actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 1px;
+  margin: calc(-1 * var(--space-xl)) calc(-1 * var(--space-lg)) var(--space-lg);
+  background: var(--white);
+}
+
+.navbar-menu .menu-actions .navbar-pill {
+  justify-content: center;
+  height: 56px;
+  color: var(--white);
+  background: var(--link-blue);
+}
+
+@media (min-width: 1024px) {
+  .navbar-in { padding-inline: var(--space-2xl); }
+  .navbar .wordmark { font-size: 24px; }
+  .navbar-links,
+  .navbar-actions { display: flex; }
+  .navbar-menu { display: none; }
+}
+
+@supports (animation-timeline: scroll()) {
+  .navbar.is-overlay {
+    animation: navbar-solid linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 96px;
+  }
+
+  .navbar.is-overlay .navbar-actions .navbar-pill:not(.primary) {
+    animation: navbar-pill linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 96px;
+  }
+
+  .navbar.is-overlay .navbar-menu > summary {
+    animation: navbar-square linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 96px;
+  }
+
+  /* Menu ouvert : la barre repasse en blanc. */
+  .navbar.is-overlay:has(.navbar-menu[open]),
+  .navbar.is-overlay:has(.navbar-menu[open]) .navbar-menu > summary { animation: none; }
+}
+
+@keyframes navbar-solid {
+  from { color: var(--white); background-color: rgb(255 255 255 / 0); box-shadow: 0 0 0 0 transparent, 0 0 0 0 transparent; }
+  to { color: var(--ink); background-color: var(--white); box-shadow: var(--shadow-header); }
+}
+
+@keyframes navbar-pill {
+  from { background-color: rgb(242 245 248 / 0); }
+  to { background-color: var(--neutral-5); }
+}
+
+@keyframes navbar-square {
+  from { background-color: rgb(0 64 112 / 0); }
+  to { background-color: var(--paris-blue); }
+}
+
+/* ---------- 7.3 Ouverture : visuel plein cadre sous deux voiles marine, texte calé en bas à gauche. */
+.opening {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: 504px;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.opening-media {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: -1;
+  height: 100%;
+  overflow: hidden;
+}
+
+.opening-media > img,
+.opening-media > picture > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--opening-focus, 46% 30%);
+  transform-origin: 100% 0;
+  animation: opening-in var(--dur-medium-3) var(--ease-standard) both;
+}
+
+.opening-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 60% at 50% 110%, var(--navy) 0%, rgb(14 27 54 / .5) 60%, rgb(14 27 54 / 0) 100%),
+    linear-gradient(rgb(14 27 54 / 0) 30%, rgb(14 27 54 / .7) 75%, var(--navy) 90%, var(--navy) 100%);
+}
+
+.opening-body {
+  position: relative;
+  padding-top: calc(var(--header-h) + var(--space-2xl));
+  padding-bottom: var(--space-2xl);
+}
+
+.opening-copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-xl);
+  max-width: 740px;
+}
+
+.opening h1,
+.opening .headline-hero {
+  margin: 0;
+  font-family: var(--font-narrow);
+  font-weight: 800;
+  font-style: italic;
+  font-size: var(--fs-hero);
+  line-height: var(--lh-120);
+  letter-spacing: var(--ls-headline);
+  text-transform: uppercase;
+  word-spacing: .06em;
+  overflow-wrap: break-word;
+}
+
+.opening .paragraph-intro { color: var(--neutral-20); max-width: 620px; }
+
+@media (min-width: 720px) {
+  .opening { min-height: 600px; }
+}
+
+@media (min-width: 1024px) {
+  .opening { min-height: 735px; }
+  .opening-media::after {
+    background:
+      linear-gradient(rgb(14 27 54 / .4) 0%, rgb(14 27 54 / 0) 100%),
+      radial-gradient(121.6% 90.18% at 86.15% 0%, rgb(14 27 54 / 0) 49.83%, var(--navy) 100%);
+  }
+  .opening-body { padding-bottom: var(--space-psg); }
+  .opening h1,
+  .opening .headline-hero { --ls-headline: .5px; }
+}
+
+/* ---------- 7.4 Titre de section façon « NEWS / VIEW ALL › ». */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs) var(--space-sm);
+  margin-bottom: var(--title-gap);
+}
+
+.section-head > :is(h1, h2, h3) {
+  margin: 0;
+  font-family: var(--font-narrow);
+  font-weight: 800;
+  font-style: italic;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-120);
+  letter-spacing: var(--ls-headline);
+  text-transform: uppercase;
+}
+
+.section-head > .slash,
+.section-head > .tagline {
+  font-family: var(--font-narrow);
+  font-weight: 700;
+  font-style: italic;
+  font-size: var(--fs-button-1);
+  line-height: var(--lh-100);
+  letter-spacing: var(--ls-normal);
+  text-transform: uppercase;
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+
+.section-head > .slash { margin-right: var(--space-sm); }
+.section-head > .more { white-space: nowrap; }
+
+/* Bouton aligné à droite sur la ligne du titre (façon FIXTURES / SYNC TO CALENDAR). */
+.section-head > .btn {
+  align-self: center;
+  margin-left: auto;
+}
+
+/* .section-head.collapse : sous 720 px, « / lien » et le bouton quittent l'en-tête ;
+   .section-foot (lien centré, ou bouton pleine largeur) les remplace sous le contenu. */
+.section-foot { display: none; }
+
+@media (max-width: 719.98px) {
+  .section-head.collapse > :is(.slash, .more, .tagline, .btn) { display: none; }
+  .section-foot {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-2xl);
+  }
+  .section-foot > .more { padding-block: var(--space-lg); }
+  .section-foot > .btn { flex: 1; }
+}
+
+/* En-tête de mise en avant : grand titre, sous-titre, bouton rouge à droite (façon NIKE ENERGY). */
+.promo-head {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: start;
+  margin-bottom: var(--space-2xl);
+}
+
+.promo-head > div { display: grid; gap: var(--space-sm); }
+
+.promo-head :is(h1, h2) {
+  margin: 0;
+  font-family: var(--font-narrow);
+  font-weight: 800;
+  font-style: italic;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-120);
+  letter-spacing: var(--ls-headline);
+  text-transform: uppercase;
+}
+
+.promo-head p {
+  margin: 0;
+  max-width: 726px;
+  font-size: var(--fs-paragraph);
+  line-height: var(--lh-170);
+  letter-spacing: var(--ls-tight);
+  color: var(--fg-2);
+}
+
+.promo-head > .btn { width: 100%; }
+
+@media (min-width: 720px) {
+  .promo-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .promo-head > .btn { width: auto; }
+}
+
+@media (min-width: 1024px) {
+  .promo-head { margin-bottom: var(--space-5xl); }
+  .promo-head.close { margin-bottom: var(--title-gap); }
+}
+
+/* ---------- 7.5 Lien à chevron façon « READ NOW › ». */
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0;
+  font-family: var(--font-narrow);
+  font-weight: 700;
+  font-style: italic;
+  font-size: var(--fs-button-1);
+  line-height: var(--lh-100);
+  letter-spacing: var(--ls-normal);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--fg-2);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color var(--dur-medium-1) var(--ease-in-out);
+}
+
+.more::after {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: var(--icon-chevron) center / contain no-repeat;
+  mask: var(--icon-chevron) center / contain no-repeat;
+  transition: transform var(--dur-medium-1) var(--ease-standard);
+}
+
+.more:hover { color: var(--link-hover); }
+.more:hover::after { transform: translateX(2px); }
+.more.sm { font-size: var(--fs-button-2); }
+
+/* Retour (« ‹ STUDIO J+1 ») : chevron à gauche. */
+.more.back::after { content: none; }
+
+.more.back::before {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: var(--icon-chevron-left) center / contain no-repeat;
+  mask: var(--icon-chevron-left) center / contain no-repeat;
+}
+
+/* ---------- 7.6 Boutons : rouge principal, ardoise secondaire (.blue), contour (.line).
+   Rectangles de 48 px, capitales italiques, chevron de 24 px, aucun arrondi. */
+.btn {
+  --btn-bg: var(--paris-red);
+  --btn-bg-hover: var(--paris-red-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 48px;
+  padding: 0 var(--space-xl);
+  font-family: var(--font-narrow);
+  font-weight: 700;
+  font-style: italic;
+  font-size: var(--fs-button-1);
+  line-height: var(--lh-100);
+  letter-spacing: var(--ls-normal);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--white);
+  background: var(--btn-bg);
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-short-2) var(--ease-in-out),
+    color var(--dur-short-2) var(--ease-in-out),
+    box-shadow var(--dur-short-2) var(--ease-in-out);
+}
+
+.btn::after {
+  content: '';
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-right: -4px;
+  background: currentColor;
+  -webkit-mask: var(--icon-chevron) center / contain no-repeat;
+  mask: var(--icon-chevron) center / contain no-repeat;
+}
+
+.btn:hover { background: var(--btn-bg-hover); }
+
+/* Secondaire ardoise (façon SYNC TO CALENDAR) : ancien .btn.blue, même nom. */
+.btn.blue {
+  --btn-bg: var(--slate);
+  --btn-bg-hover: var(--slate-hover);
+}
+
+/* Contour : suit la couleur du texte du contexte (encre sur clair, blanc sur sombre). */
+.btn.line {
+  color: inherit;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.btn.line:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+
+.btn.sm {
+  gap: var(--space-xs);
+  min-height: 32px;
+  padding: 0 var(--space-md);
+  font-size: var(--fs-button-2);
+}
+
+.btn.sm::after { width: 16px; height: 16px; margin-right: -2px; }
+.btn.block { display: flex; width: 100%; }
+.btn > .icon { margin-left: -4px; }
+.btn.no-chevron::after,
+.btn:has(> .icon)::after { content: none; }
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  color: var(--white);
+  background: var(--neutral-20);
+  box-shadow: none;
+  cursor: default;
+}
+
+/* ---------- 7.7 Étiquette de catégorie (.overline, § 4) et petite étiquette encadrée façon « MEN ».
+   Gris bleu et texte noir sur clair ; blanche et texte marine sur sombre (façon FULL TIME). */
+.tag {
+  display: inline-block;
+  padding: 3px 4px 2px;
+  font-family: var(--font-narrow);
+  font-weight: 600;
+  font-style: normal;
+  font-size: var(--fs-overline-2);
+  line-height: var(--lh-100);
+  letter-spacing: var(--ls-normal);
+  text-transform: uppercase;
+  vertical-align: middle;
+  color: var(--tag-fg);
+  background: var(--tag-bg);
+  border: 0;
+  border-radius: 0;
+}
+
+.tag.blue { --tag-bg: var(--paris-blue); --tag-fg: var(--white); }
+.tag.red { --tag-bg: var(--paris-red); --tag-fg: var(--white); }
+.tag.ink { --tag-bg: var(--ink); --tag-fg: var(--white); }
+.tag.light { --tag-bg: var(--neutral-5); --tag-fg: var(--ink); }
+.tag.lg { padding: 8px; font-size: var(--fs-overline-1); }
+
+/* Puce de filtre ou interrupteur (façon ALL NEWS / LIGUE 1) : gris, active en encre. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 30px;
+  padding: var(--space-sm);
+  font-family: var(--font-narrow);
+  font-weight: 600;
+  font-style: normal;
+  font-size: var(--fs-overline-1);
+  line-height: var(--lh-100);
+  letter-spacing: var(--ls-normal);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--fg);
+  background: var(--surface-2);
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  transition:
+    color var(--dur-medium-1) var(--ease-in-out),
+    background-color var(--dur-medium-1) var(--ease-in-out);
+}
+
+.chip:hover,
+.chip.on,
+.chip[aria-pressed='true'],
+.chip[aria-selected='true'],
+.chip[aria-current]:not([aria-current='false']) {
+  color: var(--surface);
+  background: var(--fg);
+}
+
+.chip:disabled { opacity: .4; cursor: default; }
+
+/* Onglets façon ALL CONTENT / ARTICLES : texte gris, l'onglet actif en encre souligné de 2 px. */
+.tabbar {
+  display: flex;
+  gap: var(--space-xl);
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+.tabbar::-webkit-scrollbar { display: none; }
+
+.tabbar > :is(a, button) {
+  flex: none;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 0 10px;
+  font-family: var(--font-narrow);
+  font-weight: 600;
+  font-style: normal;
+  font-size: var(--fs-overline-1);
+  line-height: var(--lh-100);
+  letter-spacing: var(--ls-normal);
+  text-align: left;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--fg-2);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 -2px 0 transparent;
+  cursor: pointer;
+  transition:
+    color var(--dur-medium-1) var(--ease-in-out),
+    box-shadow var(--dur-medium-1) var(--ease-in-out);
+}
+
+.tabbar > :is(a, button):hover { color: var(--fg); }
+
+.tabbar > .on,
+.tabbar > [aria-selected='true'],
+.tabbar > [aria-current]:not([aria-current='false']) {
+  color: var(--fg);
+  box-shadow: inset 0 -2px 0 currentColor;
+}
+
+/* ---------- 7.8 Carte façon calendrier : gris clair, coin coupé, filigrane de terrain. */
+.fixture {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  min-width: 0;
+  min-height: 172px;
+  padding: var(--space-lg);
+  overflow: hidden;
+  background: var(--neutral-5);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+  transition: background-color var(--dur-medium-1) var(--ease-in-out);
+}
+
+.fixture::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -36px;
+  bottom: -52px;
+  width: 168px;
+  height: 168px;
+  background: var(--black);
+  opacity: .05;
+  -webkit-mask: var(--icon-pitch) center / contain no-repeat;
+  mask: var(--icon-pitch) center / contain no-repeat;
+}
+
+.fixture:hover { background: var(--neutral-13); }
+
+.fixture-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+  font-family: var(--font-narrow);
+  font-weight: 600;
+  font-size: var(--fs-overline-2);
+  line-height: var(--lh-100);
+  letter-spacing: var(--ls-normal);
+  text-transform: uppercase;
+  color: var(--neutral-60);
+}
+
+.fixture-meta :is(b, strong) { font-weight: 600; color: var(--black); }
+
+.fixture-teams { display: grid; gap: var(--space-md); }
+
+.fixture-team {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-style: italic;
+  font-size: var(--fs-t4);
+  line-height: var(--lh-100);
+  letter-spacing: var(--ls-normal);
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.fixture-team > .name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fixture-team > .score { flex: none; color: var(--neutral-60); }
+
+.fixture > .more { align-self: flex-start; font-size: var(--fs-link-card); }
+
+/* Toute la carte est cliquable par son lien. */
+.fixture > .more::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+@media (min-width: 1024px) {
+  .fixture {
+    min-height: 188px;
+    padding: var(--space-xl);
+  }
+}
+
+/* Pastille de couleurs d'équipe (à la place d'un écusson) : --c1, --c2, --c3. */
+.swatch {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(90deg,
+    var(--c1, var(--navy)) 0 34%,
+    var(--c2, var(--paris-red)) 34% 66%,
+    var(--c3, var(--c1, var(--navy))) 66%);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1);
+}
+
+@media (min-width: 1024px) {
+  .swatch { width: 32px; height: 32px; }
+}
+
+/* ---------- 7.9 Pastille de durée : carré bleu Paris (lecture) accolé à une durée sur ardoise. */
+.media-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  height: 24px;
+  padding-right: var(--space-sm);
+  font-family: var(--font-narrow);
+  font-weight: 600;
+  font-style: normal;
+  font-size: var(--fs-overline-1);
+  line-height: var(--lh-100);
+  letter-spacing: var(--ls-normal);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--white);
+  background: var(--slate);
+}
+
+.media-chip::before {
+  content: '';
+  flex: none;
+  align-self: stretch;
+  width: 24px;
+  background: var(--paris-blue) var(--img-play) center / 12px no-repeat;
+}
+
+.media-chip.count::before { background-image: none; }
+
+/* ---------- 7.10 Petite carte façon NEWS : image 16:9, pastille, catégorie, titre, horodatage. */
+.news-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--fg);
+  text-align: left;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+}
+
+.news-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--neutral-5);
+}
+
+.news-media > :is(img, svg, video, canvas, picture) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-medium-1) var(--ease-standard);
+}
+
+.news-media > .media-chip {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+
+.news-body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-sm);
+  padding-top: var(--space-md);
+}
+
+.news-body > .overline {
+  display: flex;
+  align-items: center;
+  min-height: 20px;
+}
+
+.news-card:hover .news-media > :is(img, svg, video, canvas, picture) { transform: scale(1.05); }
+
+/* Le lien du titre couvre toute la carte. */
+.news-card a.stretched::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.news-card a.stretched { text-decoration: none; }
+
+/* Carte sélectionnée (étape de la séance) : filet bleu Paris sous l'image. */
+.news-card.on .news-media::after,
+.news-card[aria-current='true'] .news-media::after,
+.news-card[aria-selected='true'] .news-media::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--paris-blue);
+}
+
+.news-card:is(button) { cursor: pointer; }
+
+/* Grille façon NEWS : 2 colonnes en mobile (12 / 32 px d'écart), 2 à 4 colonnes en desktop. */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2xl) var(--space-md);
+}
+
+@media (min-width: 1024px) {
+  .news-grid {
+    grid-template-columns: repeat(var(--news-cols, 2), minmax(0, 1fr));
+    gap: var(--space-2xl);
+  }
+}
+
+/* ---------- 7.11 Grande carte (à la une) : image carrée, voile encre, texte calé en bas à gauche. */
+.feature {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: var(--feature-ratio, 1 / 1);
+  overflow: hidden;
+  text-decoration: none;
+  background: var(--navy);
+}
+
+.feature > :is(img, svg, video, canvas, picture, .feature-media) {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-medium-1) var(--ease-standard);
+}
+
+.feature::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--veil-card);
+  pointer-events: none;
+}
+
+.feature-body {
+  display: grid;
+  justify-items: start;
+  padding: var(--space-lg);
+}
+
+.feature-body > .overline { margin-bottom: var(--space-sm); }
+.feature-body > :is(h2, h3, .title-3) { margin-bottom: var(--space-sm); }
+.feature-body > .timestamp { margin-bottom: var(--space-xl); }
+.feature:hover > :is(img, svg, video, canvas, picture, .feature-media) { transform: scale(1.05); }
+
+@media (min-width: 1024px) {
+  .feature-body { padding: var(--space-2xl); }
+}
+
+/* ---------- 7.12 Tuile image à coin coupé (façon RED & BLUE).
+   Desktop : seul le titre dépasse, la description et le lien montent au survol.
+   Mobile, ou .tile.open : tout est visible. */
+.tile {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  aspect-ratio: var(--tile-ratio, 2 / 3);
+  overflow: hidden;
+  text-decoration: none;
+  background: var(--navy);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+}
+
+.tile.wide { --tile-ratio: 401 / 284; }
+.tile.square { --tile-ratio: 1 / 1; }
+
+.tile > :is(img, picture, .tile-media) {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-medium-1) var(--ease-standard);
+}
+
+.tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--veil-tile);
+  pointer-events: none;
+}
+
+.tile-body {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 0 var(--space-xl) var(--space-xl);
+  transition: grid-template-rows var(--dur-medium-1) var(--ease-standard);
+}
+
+.tile-title {
+  margin: 0;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-style: italic;
+  font-size: var(--fs-t3);
+  line-height: var(--lh-110);
+  letter-spacing: var(--ls-normal);
+  text-transform: uppercase;
+}
+
+.tile-more {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tile-more > p {
+  max-width: 280px;
+  margin: var(--space-lg) 0 0;
+  font-size: var(--fs-body-5);
+  line-height: var(--lh-130);
+  letter-spacing: var(--ls-tight);
+  color: var(--neutral-20);
+}
+
+.tile-more > .more { margin-top: var(--space-lg); }
+
+/* Toute la tuile est cliquable par son lien. */
+.tile .more::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+@media (min-width: 1024px) and (hover: hover) {
+  .tile:not(.open) .tile-body { grid-template-rows: auto 0fr; }
+  .tile:not(.open) .tile-more { opacity: 0; transition: opacity var(--dur-medium-1) var(--ease-in-out); }
+  .tile:is(:hover, :focus-within) .tile-body { grid-template-rows: auto 1fr; }
+  .tile:is(:hover, :focus-within) .tile-more { opacity: 1; }
+  .tile:hover > :is(img, picture, .tile-media) { transform: scale(1.05); }
+}
+
+/* ---------- 7.13 Bannière à coin coupé (façon PLAYZONE) : fond bleu Paris, visuel à droite,
+   colonne de texte à gauche, bouton rouge. Empilée en mobile (texte, puis visuel). */
+.banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--paris-blue);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+}
+
+.banner-media {
+  order: 2;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: var(--banner-focus, 50% 45%);
+}
+
+.banner-body {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-xl);
+  padding: var(--space-2xl);
+}
+
+.banner-body > p {
+  margin: 0;
+  max-width: 400px;
+  padding-right: var(--space-xl);
+  font-size: var(--fs-body-3);
+  line-height: var(--lh-130);
+  letter-spacing: var(--ls-tight);
+  color: var(--neutral-20);
+}
+
+@media (min-width: 1024px) {
+  .banner {
+    justify-content: center;
+    min-height: 488px;
+  }
+
+  .banner-media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg,
+      var(--paris-blue) 0%,
+      rgb(0 64 112 / .94) 26%,
+      rgb(0 64 112 / .45) 46%,
+      rgb(0 64 112 / 0) 66%);
+    pointer-events: none;
+  }
+
+  .banner-body {
+    max-width: calc(400px + var(--space-psg));
+    padding: var(--space-3xl) 0 var(--space-3xl) var(--space-psg);
+  }
+}
+
+/* ---------- 7.14 Indicateur de carrousel : piste de 96 × 4 px, curseur incliné de 16 × 4 px.
+   Position : style="--pos: 0" (début) à "--pos: 1" (fin). */
+.indicator {
+  position: relative;
+  width: 96px;
+  height: 4px;
+  margin-inline: auto;
+  background: var(--track);
+}
+
+.rail + .indicator { margin-top: var(--space-2xl); }
+
+.indicator::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 4px;
+  background: var(--fg);
+  transform: translateX(calc(var(--pos, 0) * 80px)) skewX(-20deg);
+  transition: transform var(--dur-medium-1) var(--ease-standard);
+}
+
+/* Étapes : un parallélogramme de 16 × 4 px par étape (zone de clic de 24 px de haut). */
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 6px;
+}
+
+.steps > button {
+  width: 16px;
+  height: 24px;
+  padding: 10px 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--track);
+  background-clip: content-box;
+  transform: skewX(-20deg);
+  cursor: pointer;
+  transition: background-color var(--dur-medium-1) var(--ease-in-out);
+}
+
+.steps > button:hover { background-color: var(--fg-3); }
+
+.steps > button.on,
+.steps > button[aria-current]:not([aria-current='false']) { background-color: var(--fg); }
+
+.steps > .sep { width: 12px; }
+
+/* Flèche de carrousel : carré de 48 px gris clair, chevron encre, ombre bleutée.
+   Le texte du bouton est masqué ; son nom vient de son aria-label. */
+.arrow {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  overflow: hidden;
+  font-size: 0;
+  color: var(--ink);
+  background: var(--neutral-5);
+  border: 0;
+  border-radius: 0;
+  filter: drop-shadow(var(--shadow-arrow));
+  cursor: pointer;
+  transition: background-color var(--dur-short-2) var(--ease-in-out);
+}
+
+.arrow::before {
+  content: '';
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  -webkit-mask: var(--icon-chevron) center / contain no-repeat;
+  mask: var(--icon-chevron) center / contain no-repeat;
+}
+
+.arrow.prev::before {
+  -webkit-mask-image: var(--icon-chevron-left);
+  mask-image: var(--icon-chevron-left);
+}
+
+.arrow:hover { background: var(--neutral-13); }
+.arrow:disabled { color: var(--neutral-20); cursor: default; }
+.arrow.flat { filter: none; }
+
+/* ---------- 7.15 Chiffres clés : rangée séparée par des filets, chiffres en Narrow 800 italique. */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.figures > * {
+  min-width: 0;
+  padding: var(--space-lg) var(--space-md) var(--space-xs) 0;
+}
+
+.figures > :nth-child(even) {
+  padding-left: var(--space-md);
+  border-left: 1px solid var(--rule);
+}
+
+.figures > * > :is(dt, b, .num) {
+  display: block;
+  font-family: var(--font-narrow);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 40px;
+  line-height: var(--lh-100);
+  letter-spacing: 0;
+  color: var(--fg);
+  font-variant-numeric: lining-nums;
+}
+
+.figures > * > :is(dd, span, .lbl) {
+  display: block;
+  margin: var(--space-sm) 0 0;
+  font-size: var(--fs-body-5);
+  line-height: var(--lh-130);
+  letter-spacing: var(--ls-tight);
+  color: var(--fg-2);
+}
+
+@media (min-width: 1024px) {
+  .figures { grid-template-columns: repeat(var(--figures-cols, 4), minmax(0, 1fr)); }
+
+  .figures > *,
+  .figures > :nth-child(even) {
+    padding: var(--space-xl) var(--space-xl) var(--space-xs);
+    border-left: 1px solid var(--rule);
+  }
+
+  .figures > :first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .figures > * > :is(dt, b, .num) { font-size: 56px; }
+}
+
+/* ---------- 7.16 Lignes de données (façon classement) : rangées alternées, ligne mise en avant
+   par un trait rouge de 4 px à gauche. Les colonnes se règlent avec --cols. */
+.rowlist {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rowlist > * {
+  display: grid;
+  grid-template-columns: var(--cols, 1fr auto);
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-lg);
+  font-size: var(--fs-body-4);
+  line-height: var(--lh-130);
+  background: var(--white);
+}
+
+.rowlist > :nth-child(even of :not(.head)) { background: var(--neutral-5); }
+
+.rowlist > .head {
+  min-height: 40px;
+  font-family: var(--font-narrow);
+  font-weight: 600;
+  font-size: var(--fs-overline-2);
+  line-height: var(--lh-100);
+  letter-spacing: var(--ls-normal);
+  text-transform: uppercase;
+  color: var(--neutral-60);
+  background: none;
+  border-bottom: 1px solid var(--neutral-10);
+}
+
+.rowlist > .is-focus {
+  font-weight: 600;
+  box-shadow: inset 4px 0 0 var(--paris-red);
+}
+
+.rowlist .n {
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 1024px) {
+  .rowlist > * { min-height: 56px; }
+  .rail + .indicator { margin-top: var(--space-3xl); }
+}
+
+/* Jauge horizontale : piste gris clair, remplissage à bout incliné (style="--v: .52" ou width). */
+.meter {
+  position: relative;
+  display: block;
+  height: 12px;
+  background: var(--viz-track);
+}
+
+.meter > :first-child {
+  display: block;
+  height: 100%;
+  width: calc(var(--v, 0) * 100%);
+  max-width: 100%;
+  background: var(--viz-ref);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+  transition: width var(--dur-medium-2) var(--ease-standard);
+}
+
+.meter.focus > :first-child { background: var(--viz-focus); }
+.meter.focus-2 > :first-child { background: var(--viz-focus-2); }
+.meter.alert > :first-child { background: var(--viz-alert); }
+
+/* ---------- 7.17 Bande des sources (façon partenaires) : logos centrés entre deux filets. */
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-lg) var(--space-4xl);
+  padding-block: var(--space-2xl);
+  text-align: center;
+  border-block: 1px solid var(--neutral-10);
+}
+
+.sources img {
+  display: block;
+  width: auto;
+  max-width: 155px;
+  height: auto;
+  max-height: 41px;
+  transition: transform var(--dur-medium-1) var(--ease-standard);
+}
+
+.sources a:hover img { transform: scale(1.1); }
+
+.sources > p {
+  flex-basis: 100%;
+  font-size: var(--fs-body-5);
+  line-height: var(--lh-130);
+  letter-spacing: var(--ls-tight);
+  color: var(--neutral-60);
+}
+
+@media (min-width: 1024px) {
+  .sources { padding-block: var(--space-3xl); }
+}
+
+/* ---------- 7.18 Pied de page : marine, colonnes de liens, grand logotype, mention légale.
+   .site-foot.reveal + <main class="curtain"> : le contenu blanc glisse et révèle le pied (≥ 1024 px). */
+.site-foot {
+  padding-block: var(--space-2xl);
+  background: var(--navy);
+}
+
+.site-foot .container { container-type: inline-size; }
+
+.site-foot-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2xl) var(--space-xl);
+}
+
+.site-foot :is(h2, h3, .site-foot-title) {
+  margin: 0 0 var(--space-xl);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-body-4);
+  line-height: var(--lh-130);
+  letter-spacing: var(--ls-tight);
+  color: var(--neutral-40);
+}
+
+.site-foot ul {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-foot :is(li, p) {
+  font-size: var(--fs-body-5);
+  line-height: var(--lh-130);
+  letter-spacing: var(--ls-tight);
+}
+
+.site-foot a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+.site-foot a:hover { text-decoration: underline; }
+
+.site-foot .wordmark.xl {
+  margin-top: var(--space-4xl);
+  color: var(--white);
+}
+
+.site-foot-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-xl);
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  font-size: var(--fs-body-6);
+  line-height: var(--lh-130);
+  letter-spacing: var(--ls-tight);
+  color: var(--neutral-40);
+  border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 1024px) {
+  .site-foot { padding-block: var(--space-3xl); }
+  .site-foot-cols {
+    grid-template-columns: repeat(var(--foot-cols, 5), minmax(0, 1fr));
+    gap: var(--space-2xl);
+  }
+  .site-foot .wordmark.xl { margin-top: 112px; }
+
+  .site-foot.reveal {
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
+  }
+
+  .curtain {
+    position: relative;
+    z-index: 1;
+    background: var(--white);
+  }
+}
+
+/* =========================================================================================
+   8. Utilitaires de forme
+   ========================================================================================= */
+
+/* Coin bas-droit coupé à 45° (ancien nom, conservé) : 24 px, 12 px (.sm) ou 48 px (.lg). */
 .cut {
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+}
+
+.cut.sm { --cut: 12px; }
+.cut.lg { --cut: 48px; }
+
+/* Bord gauche en biais (images des pages d'équipe), ou bord droit (.slant.right). */
+.slant { clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
+.slant.right { clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%); }
+
+/* Repère incliné de 16 × 4 px (le curseur de l'indicateur), devant un petit titre. */
+.skew-mark::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 4px;
+  margin-right: 10px;
+  vertical-align: .3em;
+  background: var(--paris-blue);
+  transform: skewX(-20deg);
+}
+
+/* =========================================================================================
+   9. Mouvement
+   ========================================================================================= */
+
+@keyframes opening-in {
+  0%, 20% { opacity: 0; transform: scale(1.15); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes reveal-up {
+  from { transform: translateY(110%); }
+  to { transform: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in-left {
+  0%, 20% { opacity: 0; transform: translateX(100%); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes slide-in-up {
+  0%, 30% { opacity: 0; transform: translateY(50%); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Entrées au chargement (à poser sur les éléments visibles à l'ouverture de la page). */
+.reveal-mask { display: block; overflow: hidden; }
+.anim-reveal { display: block; animation: reveal-up var(--dur-medium-3) var(--ease-standard) both; animation-delay: var(--delay, 0s); }
+.anim-fade { animation: fade-in var(--dur-medium-2) var(--ease-standard) both; animation-delay: var(--delay, 0s); }
+.anim-slide { animation: slide-in-left var(--dur-medium-3) var(--ease-standard) both; animation-delay: var(--delay, 0s); }
+.anim-rise { animation: slide-in-up var(--dur-medium-3) var(--ease-standard) both; animation-delay: var(--delay, 0s); }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================================================
+   10. Impression
+   ========================================================================================= */
+
+@media print {
+  .navbar,
+  .site-foot { display: none !important; }
+}
+
+/* =========================================================================================
+   11. Compatibilité : contextes sombres des pages actuelles (à retirer quand elles passent
+   aux nouveaux composants). Leurs étiquettes y prennent la couleur du texte, sur un fond voilé.
+   ========================================================================================= */
+
+:where(.hero, .dark-band, .head, .topbar) {
+  --tag-bg: rgb(255 255 255 / .12);
+  --tag-fg: var(--white);
+  --focus: var(--white);
+}
+
 }

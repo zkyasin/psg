@@ -25,35 +25,16 @@ async function load(path) {
   return res.json();
 }
 
-function card(big, what, sub) {
-  return `<div class="card"><div class="big">${big}</div><div class="what">${what}</div><div class="sub">${sub}</div></div>`;
+/** Un chiffre clé façon fiche de stats : grand chiffre, puis libellé et repère. */
+function figure(big, what, sub) {
+  return `<div><dt>${big}</dt><dd><b class="what">${what}</b><span class="sub">${sub}</span></dd></div>`;
 }
 
-/** Échelle horizontale 0-MAX % : le match, le suivant, la moyenne du joueur et des repères pros. */
-function kpiChart({ match, next, mean }, pros, MAX = 60) {
-  const X0 = 24, X1 = 576, AXIS = 50;
-  const x = (v) => X0 + (Math.min(v, MAX) / MAX) * (X1 - X0);
-  const t = (cls, xx, y, anchor, text) => `<text class="${cls}" x="${xx}" y="${y}" text-anchor="${anchor}">${text}</text>`;
-  const parts = [
-    `<line x1="${X0}" y1="${AXIS}" x2="${X1}" y2="${AXIS}" class="axis"/>`,
-    t('scale', X0, AXIS + 24, 'start', '0 %'),
-    t('scale', X1, AXIS + 24, 'end', `${MAX} %`),
-  ];
-  // Étiquettes des repères alternées (fin / début) pour ne pas se chevaucher quand les valeurs sont proches.
-  const sorted = [...pros].sort((a, b) => a.value - b.value);
-  sorted.forEach((p, i) => {
-    const anchor = sorted.length > 1 && i === 0 ? 'end' : i === sorted.length - 1 ? 'start' : 'middle';
-    const dx = anchor === 'end' ? 4 : anchor === 'start' ? -4 : 0;
-    parts.push(`<line x1="${x(p.value)}" y1="${AXIS - 7}" x2="${x(p.value)}" y2="${AXIS + 7}" class="pro"/>`);
-    parts.push(t('pro-label', x(p.value) + dx, AXIS + 44, anchor, `${SHORT[p.name] ?? p.name} ${nf1.format(p.value)}`));
-  });
-  parts.push(`<circle cx="${x(mean.value)}" cy="${AXIS}" r="6.5" class="mean"/>`);
-  parts.push(t('mean-label', x(mean.value), AXIS + 24, 'middle', `ta moyenne ${pct(mean.value)}`));
-  parts.push(`<circle cx="${x(match.value)}" cy="${AXIS}" r="8.5" class="match"/>`);
-  parts.push(t('match-label', x(match.value) - 8, AXIS - 16, 'end', `${match.label} ${pct(match.value)}`));
-  parts.push(`<rect x="${x(next.value) - 5.5}" y="${AXIS - 5.5}" width="11" height="11" transform="rotate(45 ${x(next.value)} ${AXIS})" class="next"/>`);
-  parts.push(t('next-label', x(next.value) + 8, AXIS - 16, 'start', `${next.label} ${pct(next.value)}`));
-  return `<svg viewBox="0 0 600 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Indicateur d'objectif sur le match, le match suivant, la moyenne et des repères">${parts.join('')}</svg>`;
+/** Une ligne de l'indicateur : nom, jauge (échelle 0-MAX %), valeur. */
+function kpiRow(label, value, cls, MAX = 60, focus = false) {
+  return `<li class="${focus ? 'is-focus' : ''}"><span>${label}</span>
+    <span class="meter ${cls}"><span style="--v:${Math.min(value, MAX) / MAX}"></span></span>
+    <span class="n">${pct(value)}</span></li>`;
 }
 
 function verdict(match, next, mean) {
@@ -72,9 +53,13 @@ async function main() {
   document.getElementById('name').textContent = player.short;
   const [, home, sh, sa, away] = m.match.label.match(/^(.+?) (\d+)-(\d+) (.+)$/) ?? [];
   if (home) {
-    document.getElementById('score').innerHTML = `<span class="comp">${m.match.competition ?? ''}</span>
-      <div class="row"><b class="display">${home}</b><b class="display">${sh}</b></div>
-      <div class="row"><b class="display">${away}</b><b class="display">${sa}</b></div>`;
+    const swatch = (team) => (/nantes/i.test(team) ? '--c1:#f1c232;--c2:#1e7b4a;--c3:#f1c232' : '');
+    document.getElementById('score').innerHTML = `
+      <div class="fixture-meta"><span class="tag">Match analysé</span><span>${dateFr(m.match.date)}</span><b>${m.match.competition ?? ''}</b></div>
+      <div class="fixture-teams">
+        <div class="fixture-team"><i class="swatch" style="${swatch(home)}"></i><span class="name">${home}</span><span class="score">${sh}</span></div>
+        <div class="fixture-team"><i class="swatch" style="${swatch(away)}"></i><span class="name">${away}</span><span class="score">${sa}</span></div>
+      </div>`;
   }
   document.title = `Fiche J+1 · ${player.short} · ${m.match.label}`;
   const role = ROLES[m.roles[0]] ?? m.roles[0];
@@ -84,48 +69,50 @@ async function main() {
   // Ce que tu as bien fait : trois forces mesurées sur le match.
   const p = m.passes;
   const r = m.receptions;
+  document.getElementById('strengths-tag').textContent = `/ ${m.match.label}`;
   document.getElementById('strengths').innerHTML = [
-    card(`${p.line_breaking_completed}`, 'passes qui éliminent au moins 2 adversaires',
+    figure(`${p.line_breaking_completed}`, 'passes qui éliminent au moins 2 adversaires',
       `${nf1.format(p.line_breaking_per90)} par 90 min · ta moyenne ${nf1.format(corpus.line_breaking_per90)}`),
-    card(`${r.pressed_kept}<small>/${r.pressed}</small>`, 'ballons gardés quand tu es pressé à la réception',
+    figure(`${r.pressed_kept}<small>/${r.pressed}</small>`, 'ballons gardés quand tu es pressé à la réception',
       `${nf0.format(r.pressed_kept_pct)} % de ballons conservés sous pression`),
-    card(`${p.completed}<small>/${p.attempted}</small>`, 'passes réussies',
+    figure(`${p.completed}<small>/${p.attempted}</small>`, 'passes réussies',
       `${nf0.format(p.completion_pct)} % de réussite`),
   ].join('');
 
   // Objectif : l'indicateur (même modèle que la maquette 3D), la moyenne du joueur et des repères pros.
   const fo = numbers.forward_options;
-  document.getElementById('kpi-label').textContent = kpi.label;
   document.getElementById('kpi-def').textContent =
-    `${kpi.definition} Repères : même modèle, mêmes données, sur toutes leurs réceptions au milieu.`;
-  const pros = PROS.map((name) => fo.players.find((b) => b.name === name))
-    .filter(Boolean).map((b) => ({ name: b.name, value: b.share }));
-  document.getElementById('kpi-chart').innerHTML = kpiChart({
-    match: { label: short(m.match.label), value: kpi.match },
-    next: { label: short(n.match.label), value: kpi.next_match },
-    mean: { value: fo.focus_corpus.share },
-  }, pros);
+    `${kpi.label}. ${kpi.definition} Repères : même modèle, mêmes données, sur toutes leurs réceptions au milieu.`;
+  const pros = PROS.map((name) => fo.players.find((b) => b.name === name)).filter(Boolean);
+  document.getElementById('kpi').innerHTML = [
+    `<li class="head"><span>Ligne vers l'avant ouverte : jouée</span><span></span><span class="n">%</span></li>`,
+    kpiRow(`Warren · ${short(m.match.label)}`, kpi.match, 'alert', 60, true),
+    kpiRow(`Warren · ${short(n.match.label)}`, kpi.next_match, 'focus'),
+    kpiRow('Warren · tous ses matchs', fo.focus_corpus.share, 'focus-2'),
+    ...pros.map((b) => kpiRow(SHORT[b.name] ?? b.name, b.share, '')),
+  ].join('');
   const used = (r) => `${r.played_forward} fois sur ${r.with_open_forward_lane}`;
   document.getElementById('follow').innerHTML = `
-    <div><span class="tag">Cible</span><br>Repasser au-dessus de ta moyenne : <b>${pct(fo.focus_corpus.share)}</b>
+    <div><span class="overline">Cible</span>Repasser au-dessus de ta moyenne : <b>${pct(fo.focus_corpus.share)}</b>
       (${used(fo.focus_corpus)}, sur tous tes matchs couverts). À Nantes : ${used(fo.match)}.</div>
-    <div><span class="tag">Suivi · ${n.match.label}, ${dateFr(n.match.date)}</span><br><b>${pct(kpi.next_match)}</b>
+    <div><span class="overline">Suivi · ${n.match.label}, ${dateFr(n.match.date)}</span><b>${pct(kpi.next_match)}</b>
       (${used(fo.next_match)}) : ${verdict(kpi.match, kpi.next_match, fo.focus_corpus.share)}.</div>`;
 
   // Même situation, un pro : la scène réelle et son jumeau recalé, en fantôme.
   const scene = scenes.scenes.find((s) => s.id === FEATURED.scene);
   const twin = scene.twins.find((t) => t.rank === FEATURED.rank) ?? scene.twins[0];
+  document.getElementById('twin-tag').textContent = `/ ${twin.player}`;
   document.getElementById('twin-fig').innerHTML = sceneSvg(scene, { twin, span: 52, ratio: 0.62, id: 'fiche' });
   document.getElementById('twin-text').innerHTML = `
     <div class="when">${clock(scene.minute, scene.second)}</div>
     <p>${capital(describeChoice(scene.ball_out, 2))}.</p>
     <p><b>${twin.player}</b> (${twin.match.label}, ${twin.match.competition}, ${clock(twin.minute, twin.second)}),
       dans une situation très proche, ${describeChoice(twin.ball_out_aligned, 3)}.</p>
-    <span class="badge${twin.validated ? ' ok' : ''}">${twin.validated ? 'jumeau validé à l’œil' : 'jumeau proposé par le moteur, validation en cours'}</span>
+    <span class="tag ${twin.validated ? 'blue' : 'light'}">${twin.validated ? 'Jumeau validé à l’œil' : 'Jumeau proposé par le moteur'}</span>
     <div class="legend">
-      <span><i style="background:#1d2b4f"></i>partenaires</span>
+      <span><i style="background:#0d2a5c"></i>partenaires</span>
       <span><i style="background:#f1c232"></i>adversaires</span>
-      <span><i style="border:1.5px dashed #a9bde3;background:transparent"></i>${twin.player}, même situation recalée sur toi</span>
+      <span><i style="border:1.5px dashed #9ec1ff;background:transparent"></i>${twin.player}, même situation recalée sur toi</span>
       <span>flèche blanche : ton choix · pointillés bleus : le sien</span>
     </div>`;
 

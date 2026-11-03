@@ -8,9 +8,8 @@
   <meta name="description" content="Maquette 3D : on déplace Warren Zaïre-Emery de quelques mètres et les lignes de passe vers l'avant se recalculent, à partir des positions réelles StatsBomb 360.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/maquette.css">
+  <link rel="stylesheet" href="css/theme.css?v=7">
+  <link rel="stylesheet" href="css/maquette.css?v=7">
   <script type="importmap">
   {
     "imports": {
@@ -21,12 +20,39 @@
   </script>
 </head>
 <body>
-  <main class="wrap">
-    <header class="topbar">
-      <a class="back" href="./">‹ Studio <b>J+1</b></a>
-      <span class="tag">Maquette 3D · Et si… ?</span>
-    </header>
+  <header class="navbar">
+    <div class="navbar-in">
+      <a class="wordmark" href="./" aria-label="Studio J+1, accueil"><span>Studio</span><b>J+1</b></a>
+      <nav class="navbar-links" aria-label="Sections">
+          <a href="./#seance">Séance</a>
+          <a href="./#et-si" aria-current="page">Et si… ?</a>
+          <a href="fiche.html">Fiche</a>
+          <a href="./#capot">Sous le capot</a>
+      </nav>
+      <div class="navbar-actions"><a class="navbar-pill" href="./">‹ Accueil</a></div>
+      <details class="navbar-menu">
+        <summary aria-label="Menu"></summary>
+        <nav aria-label="Sections">
+          <a href="./#seance">Séance</a>
+          <a href="./#et-si" aria-current="page">Et si… ?</a>
+          <a href="fiche.html">Fiche</a>
+          <a href="./#capot">Sous le capot</a>
+        </nav>
+      </details>
+    </div>
+  </header>
 
+  <main>
+    <section class="band dark tight page-head">
+      <div class="container">
+        <p class="overline lg">Maquette 3D · positions réelles StatsBomb 360</p>
+        <h1 class="headline-1">Et si… ?</h1>
+        <p class="lede">Faites glisser Warren : les lignes de passe vers l'avant se recalculent en direct.</p>
+      </div>
+    </section>
+
+    <section class="band soft stage-band">
+    <div class="container">
     <section class="sheet" aria-label="Maquette Et si… ?">
       <div class="viewport" id="viewport" tabindex="0" aria-label="Maquette 3D. Flèches du clavier : déplacer Warren.">
         <canvas id="scene"></canvas>
@@ -38,9 +64,9 @@
       </div>
 
       <aside class="panel" id="panel">
-        <div class="tags"><span class="tag">three.js</span><span class="tag">StatsBomb 360</span></div>
-        <div class="no">03 · Et si… ?</div>
-        <h1 class="display">Le placement</h1>
+        <div class="tags"><span class="tag light">three.js</span><span class="tag light">StatsBomb 360</span></div>
+        <p class="no overline lg">03 · Et si… ?</p>
+        <h2 class="panel-title">Le placement</h2>
         <p class="sub">avant de recevoir</p>
 
         <div class="metric building" id="metric">
@@ -61,9 +87,9 @@
         </div>
 
         <div class="toggles" role="group" aria-label="Affichage">
-          <button type="button" class="tg" id="tg-ghost" aria-pressed="false"><span class="sw"></span>Fantôme du pro</button>
-          <button type="button" class="tg" id="tg-zone" aria-pressed="false"><span class="sw"></span>Zone idéale</button>
-          <button type="button" class="tg" id="tg-top" aria-pressed="false"><span class="sw"></span>Vue tactique</button>
+          <button type="button" class="tg chip" id="tg-ghost" aria-pressed="false"><span class="sw"></span>Fantôme du pro</button>
+          <button type="button" class="tg chip" id="tg-zone" aria-pressed="false"><span class="sw"></span>Zone idéale</button>
+          <button type="button" class="tg chip" id="tg-top" aria-pressed="false"><span class="sw"></span>Vue tactique</button>
         </div>
         <p class="ghost-info" id="ghost-info" hidden></p>
 
@@ -71,8 +97,12 @@
       </aside>
     </section>
 
-    <p class="caption" aria-live="polite"><span class="num" id="cap-num">01</span><span id="cap-text">La photo.</span></p>
-    <p class="credit"><span class="sb-pill"><img src="img/statsbomb-logo.png" alt="StatsBomb"></span>Données : StatsBomb Open Data (Hudl). Seuls les joueurs visibles à l'image sont connus ; le flou et le gazon grisé marquent ce que la caméra ne voyait pas.</p>
+    <div class="legend-strip">
+      <p class="caption" aria-live="polite"><span class="num" id="cap-num">01</span><span id="cap-text">La photo.</span></p>
+  <p class="credit"><span class="sb-pill"><img src="img/statsbomb-logo.png" alt="StatsBomb"></span>Données : StatsBomb Open Data (Hudl). Seuls les joueurs visibles à l'image sont connus ; le flou et le gazon grisé marquent ce que la caméra ne voyait pas.</p>
+    </div>
+    </div>
+    </section>
   </main>
   <script>
     // Intégration dans la page d'accueil : mode sans marges, et hauteur envoyée à la page parente.
@@ -86,6 +116,6 @@
       window.addEventListener('load', post);
     }
   </script>
-  <script type="module" src="js/maquette.js"></script>
+  <script type="module" src="js/maquette.js?v=7"></script>
 </body>
 </html>

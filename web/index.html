@@ -8,204 +8,244 @@
   <meta name="description" content="De la donnée d'un match à la séance vidéo individuelle du lendemain : codage automatique, jumeaux pros, maquette 3D et fiche J+1, sur données ouvertes StatsBomb 360.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/theme.css?v=7">
+  <link rel="stylesheet" href="css/site.css?v=7">
 </head>
 <body>
-  <header class="top">
-    <div class="wrap top-in">
-      <a class="brand display" href="./">Studio <span>J+1</span></a>
-      <nav class="display" aria-label="Sections">
+  <header class="navbar is-overlay">
+    <div class="navbar-in">
+      <a class="wordmark" href="./" aria-label="Studio J+1, accueil"><span>Studio</span><b>J+1</b></a>
+      <nav class="navbar-links" aria-label="Sections">
         <a href="#seance">Séance</a>
         <a href="#et-si">Et si… ?</a>
         <a href="#fiche">Fiche</a>
         <a href="#capot">Sous le capot</a>
       </nav>
+      <div class="navbar-actions">
+        <a class="navbar-pill" href="fiche.html">Fiche J+1</a>
+        <a class="navbar-pill primary" href="https://github.com/zkyasin/psg">Code source</a>
+      </div>
+      <details class="navbar-menu">
+        <summary aria-label="Menu"></summary>
+        <nav aria-label="Menu">
+          <div class="menu-actions">
+            <a class="navbar-pill" href="fiche.html">Fiche J+1</a>
+            <a class="navbar-pill" href="https://github.com/zkyasin/psg">Code source</a>
+          </div>
+          <a href="#matchs">Les matchs</a>
+          <a href="#seance">Séance J+1</a>
+          <a href="#et-si">Et si… ?</a>
+          <a href="#fiche">Fiche J+1</a>
+          <a href="#capot">Sous le capot</a>
+        </nav>
+      </details>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <span class="tag">Analyse vidéo · individualisation · données ouvertes</span>
-          <h1 class="display">La séance du lendemain, préparée par la donnée</h1>
-          <p class="lead">
-            Studio J+1 code chaque action d'un jeune milieu et retrouve la même situation chez des milieux
-            professionnels. Il prépare ensuite sa séance vidéo individuelle.
+    <section class="opening">
+      <div class="opening-media"><img src="img/hero.jpg" alt="" width="1920" height="1080"></div>
+      <div class="container opening-body">
+        <div class="opening-copy">
+          <span class="tag">Analyse vidéo · individualisation</span>
+          <h1>La séance du lendemain, préparée par la donnée</h1>
+          <p class="paragraph-intro">
+            Chaque action d'un jeune milieu codée, comparée à des milliers de situations de milieux pros,
+            puis transformée en séance vidéo individuelle.
           </p>
-          <div class="actions">
-            <a class="btn" href="#showcase" id="hero-play">Lancer la maquette 3D</a>
-            <a class="btn line" href="#seance">Voir la séance</a>
-          </div>
+          <a class="more" id="hero-play" href="#et-si">Lancer la maquette 3D</a>
         </div>
-
-        <article class="match cut" aria-label="Le match étudié">
-          <div class="match-top">
-            <span class="tag" data-n="competition"></span>
-            <span class="match-date" data-n="match-date"></span>
-          </div>
-          <div class="team"><i class="dot home"></i><b class="display" data-n="team-home"></b><b class="score display" data-n="score-home"></b></div>
-          <div class="team"><i class="dot away"></i><b class="display" data-n="team-away"></b><b class="score display" data-n="score-away"></b></div>
-          <div class="match-player">
-            <span class="display">Warren Zaïre-Emery</span>
-            <span><span data-n="age"></span> ans · <span data-n="role"></span> · <span data-n="minutes"></span> min</span>
-          </div>
-          <a class="match-link display" href="#seance">Sa séance J+1 <span aria-hidden="true">›</span></a>
-        </article>
-      </div>
-
-      <div class="wrap">
-        <dl class="stats">
-          <div><dt data-n="actions"></dt><dd>actions codées automatiquement</dd></div>
-          <div><dt data-n="library"></dt><dd>situations de milieux pros indexées</dd></div>
-          <div><dt data-n="speed"></dt><dd>pour trouver les 3 situations les plus proches</dd></div>
-          <div><dt data-n="xml"></dt><dd>séquences exportées pour Sportscode</dd></div>
-        </dl>
       </div>
     </section>
 
-    <section class="dark-band">
-      <div class="wrap">
-        <div class="sec-title">
-          <h2 class="display">Et si… ?</h2>
-          <span class="display">/ Maquette 3D interactive</span>
+    <section class="band dark" id="matchs">
+      <div class="container">
+        <div class="section-head collapse">
+          <h2>Les matchs</h2>
+          <a class="btn blue" data-xml href="#" download><span class="icon icon-download"></span>Télécharger le XML</a>
+        </div>
+        <div class="rail grid-lg" id="fixtures"></div>
+        <div class="section-foot"><a class="btn blue" data-xml href="#" download><span class="icon icon-download"></span>Télécharger le XML</a></div>
+        <dl class="figures home-figures" id="figures"></dl>
+      </div>
+    </section>
+
+    <section class="band soft" id="seance">
+      <div class="container">
+        <div class="section-head">
+          <h2>La séance J+1</h2>
+          <span class="tagline">/ 3 thèmes · le positif d'abord</span>
+        </div>
+        <p class="subtitle lead-line">
+          Dix à quinze minutes avec le joueur, le lendemain du match : deux actions par thème, puis une question.
+          Chaque image est la photo réelle du terrain au moment de la réception, joueurs visibles uniquement,
+          sans trajectoire inventée.
+        </p>
+
+        <div class="session" id="session">
+          <div class="tabbar" id="tabs" role="tablist"></div>
+          <div class="session-body">
+            <div class="pitch" id="pitch" aria-live="polite"></div>
+            <div class="session-text" id="session-text"></div>
+          </div>
+          <div class="session-controls">
+            <button type="button" class="arrow prev flat" id="prev" aria-label="Étape précédente"></button>
+            <div class="steps" id="dots"></div>
+            <button type="button" class="arrow flat" id="next" aria-label="Étape suivante"></button>
+          </div>
+        </div>
+
+        <div class="section-head sub-head">
+          <h3>Les actions de la séance</h3>
+        </div>
+        <div class="news-grid action-grid" id="actions"></div>
+      </div>
+    </section>
+
+    <section class="band" id="et-si">
+      <div class="container">
+        <div class="section-head">
+          <h2>Et si… ?</h2>
+          <span class="tagline">/ maquette 3D interactive</span>
         </div>
         <figure class="showcase" id="showcase">
-          <img class="showcase-poster" src="img/hero.jpg" alt="Maquette 3D d'une réception de Warren Zaïre-Emery, avec le fantôme de Pedri dans la même situation.">
+          <img class="showcase-poster" src="img/poster.png" alt="Maquette 3D d'une réception de Warren Zaïre-Emery, lignes de passe vers l'avant et zone idéale.">
           <button class="btn showcase-play" id="showcase-play" type="button">Lancer la maquette 3D</button>
-          <figcaption>
-            Faites glisser Warren : les lignes de passe vers l'avant se recalculent en direct.
-            Le fantôme, c'est Pedri dans une situation presque identique.
+          <figcaption class="subtitle">
+            Faites glisser Warren : les lignes de passe vers l'avant se recalculent en direct. Le fantôme montre
+            un milieu pro dans une situation presque identique.
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="light-band" id="seance">
-      <div class="wrap">
-        <div class="sec-title">
-          <h2 class="display">La séance J+1</h2>
-          <span class="display">/ 3 thèmes · le positif d'abord</span>
-        </div>
-        <p class="intro">
-          Dix à quinze minutes avec le joueur, le lendemain du match : deux actions par thème, puis une question.
-          Chaque image est la photo réelle du terrain au moment de la réception. Seuls les joueurs visibles y
-          figurent, et aucune trajectoire n'est inventée.
-        </p>
-
-        <div class="session" id="session">
-          <div class="tabs" id="tabs" role="tablist"></div>
-          <div class="session-body">
-            <div class="pitch" id="pitch" aria-live="polite"></div>
-            <div class="session-text" id="session-text"></div>
-          </div>
-          <div class="controls">
-            <button type="button" id="prev" aria-label="Étape précédente">‹</button>
-            <div class="dots" id="dots"></div>
-            <button type="button" id="next" aria-label="Étape suivante">›</button>
+    <section class="band dark" id="avant">
+      <div class="container">
+        <div class="promo-head close">
+          <div>
+            <h2>Oser vers l'avant</h2>
+            <p>
+              Une ligne de passe est ouverte si le ballon, parti à 15 m/s, arrive avant tout adversaire, sachant
+              que le receveur vient au-devant du ballon. Le même calcul tourne dans la maquette et dans le moteur,
+              et un test vérifie qu'ils donnent le même résultat sur chaque action.
+            </p>
           </div>
         </div>
+        <p class="overline lg bars-title" id="bars-title"></p>
+        <div class="rowlist bars" id="bars"></div>
+        <p class="timestamp bars-note" id="bars-note"></p>
       </div>
     </section>
 
-    <section class="dark-band" id="et-si">
-      <div class="wrap">
-        <div class="sec-title">
-          <h2 class="display">Oser vers l'avant</h2>
-          <span class="display">/ Le chiffre derrière la maquette</span>
-        </div>
-        <div class="split">
-          <div class="intro on-dark">
-            <p>
-              Une ligne de passe est ouverte si le ballon, parti à 15 m/s, arrive avant tout adversaire, sachant que
-              le receveur vient au-devant du ballon. Le modèle s'appuie sur les vraies positions et sur des temps de
-              course et de réaction réalistes.
-            </p>
-            <p>
-              Le même calcul tourne dans la maquette et dans le moteur, et un test vérifie qu'ils donnent le même
-              résultat sur chaque action.
-            </p>
-          </div>
-          <div class="bars-card">
-            <p class="bars-title display" id="bars-title"></p>
-            <div class="bars" id="bars"></div>
-            <p class="bars-note" id="bars-note"></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="light-band" id="fiche">
-      <div class="wrap fiche-row">
+    <section class="band soft" id="fiche">
+      <div class="container fiche-row">
         <div>
-          <div class="sec-title">
-            <h2 class="display">La fiche J+1</h2>
-            <span class="display">/ Une page pour le joueur</span>
+          <div class="promo-head close">
+            <div>
+              <h2>La fiche J+1</h2>
+              <p>
+                Une page pour le joueur : trois forces mesurées, un objectif et son indicateur, le suivi au match
+                suivant, le pro dans la même situation, trois questions. Chaque chiffre vient du moteur, et la fiche
+                s'imprime sur une page A4.
+              </p>
+            </div>
           </div>
-          <p class="intro">
-            Trois forces mesurées, un objectif et son indicateur, le suivi au match suivant, le pro dans la même
-            situation, trois questions. Chaque chiffre vient du moteur, et la fiche s'imprime sur une page A4.
-          </p>
           <div class="actions">
             <a class="btn" href="fiche.html">Ouvrir la fiche</a>
             <a class="btn line" href="maquette.html">Maquette plein écran</a>
           </div>
         </div>
-        <a class="fiche-preview cut" href="fiche.html"><img src="img/fiche.jpg" alt="Aperçu de la fiche J+1 de Warren"></a>
+        <a class="fiche-preview" href="fiche.html"><img src="img/fiche.jpg" alt="Aperçu de la fiche J+1 de Warren"></a>
       </div>
     </section>
 
-    <section class="white-band" id="capot">
-      <div class="wrap">
-        <div class="sec-title">
-          <h2 class="display">Sous le capot</h2>
-          <span class="display">/ Une commande, tout le kit</span>
+    <section class="band" id="capot">
+      <div class="container">
+        <div class="section-head">
+          <h2>Sous le capot</h2>
+          <span class="tagline">/ une commande, tout le kit</span>
         </div>
-        <p class="intro">Le kit entier se refait à partir des données brutes, en Python standard, sans dépendance, et il est testé.</p>
+        <p class="subtitle lead-line">Le kit entier se refait à partir des données brutes, en Python standard, sans dépendance, et il est testé.</p>
 
         <ol class="pipeline" id="pipeline"></ol>
-        <div class="facts" id="facts"></div>
+        <dl class="figures" id="facts"></dl>
 
-        <div class="cols">
-          <article>
-            <h3 class="display">La recherche de jumeaux</h3>
-            <ul>
-              <li>Chaque réception devient une <b>empreinte</b> centrée sur le receveur. Elle retient les adversaires et les partenaires proches, la position sur le terrain, la pression et la direction de la passe reçue.</li>
-              <li>Deux empreintes se comparent en <b>appariant les joueurs un à un</b>, au coût total minimal (algorithme hongrois). Un joueur sans équivalent coûte une pénalité, réduite s'il était simplement hors du champ de la caméra.</li>
-              <li>Le préfiltre, puis une évaluation par borne inférieure, donnent <b>exactement</b> le résultat d'un calcul exhaustif, test à l'appui.</li>
+        <div class="grid capot-grid">
+          <article class="span-6">
+            <h3 class="headline-4">La recherche de jumeaux</h3>
+            <ul class="paragraph">
+              <li>Chaque réception devient une <b>empreinte</b> centrée sur le receveur : adversaires et partenaires proches, position, pression, direction de la passe reçue.</li>
+              <li>Deux empreintes se comparent en <b>appariant les joueurs un à un</b>, au coût total minimal (algorithme hongrois). Un joueur sans équivalent coûte une pénalité, réduite s'il était hors du champ de la caméra.</li>
+              <li>Le préfiltre puis une évaluation par borne inférieure donnent <b>exactement</b> le résultat d'un calcul exhaustif, test à l'appui.</li>
               <li><b>Le moteur propose, l'œil valide</b> : <span id="validation-text">la validation à l'œil est en cours</span>.</li>
             </ul>
           </article>
-          <article>
-            <h3 class="display">Le codage automatique</h3>
-            <p class="muted">Chaque code a une règle explicite. L'export XML s'importe dans Sportscode : codes, couleurs, labels et commentaires.</p>
-            <div class="codes" id="codes"></div>
+          <article class="span-6">
+            <h3 class="headline-4">Le codage automatique</h3>
+            <p class="subtitle">Chaque code a une règle explicite. L'export XML s'importe dans Sportscode : codes, couleurs, labels, commentaires.</p>
+            <div class="rowlist codes" id="codes"></div>
             <div class="actions" id="downloads"></div>
           </article>
         </div>
 
         <article class="limits">
-          <h3 class="display">Limites assumées</h3>
-          <ul>
+          <h3 class="headline-4">Limites assumées</h3>
+          <ul class="paragraph">
             <li><b>Instantanés.</b> Les positions viennent d'une photo prise à l'instant de l'action, sans trajectoire ni vitesse. Dans « Et si… ? », quand Warren bouge, tout le reste est figé.</li>
             <li><b>Champ de la caméra.</b> Seuls les joueurs filmés sont connus. Les partenaires sont anonymes, sauf l'auteur de l'action.</li>
             <li><b>Références.</b> Les milieux pros viennent du PSG 2022/23 et de l'Espagne (2021-2024) : un corpus ouvert, à adapter aux principes de jeu de l'équipe.</li>
             <li><b>Petits volumes.</b> Un match, c'est quelques dizaines de réceptions : un indicateur se lit sur plusieurs matchs.</li>
           </ul>
         </article>
+
+        <div class="sources">
+          <span class="sb-pill"><img src="img/statsbomb-logo.png" alt="StatsBomb" width="150" height="24"></span>
+          <p id="attribution"></p>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="foot">
-    <div class="wrap foot-in">
-      <p class="sb"><span class="sb-pill"><img src="img/statsbomb-logo.png" alt="StatsBomb" width="120" height="19"></span><span id="attribution"></span></p>
-      <p>Projet personnel d'analyse vidéo et data · <a href="https://github.com/zkyasin/psg">code source</a></p>
+  <footer class="site-foot">
+    <div class="container">
+      <div class="site-foot-cols" style="--foot-cols: 4">
+        <div>
+          <h2>Studio J+1</h2>
+          <ul>
+            <li><a href="#matchs">Les matchs</a></li>
+            <li><a href="#seance">Séance J+1</a></li>
+            <li><a href="#et-si">Et si… ?</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="fiche.html">Fiche J+1</a></li>
+            <li><a href="maquette.html">Maquette 3D</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Données</h2>
+          <ul>
+            <li><a href="https://github.com/statsbomb/open-data">StatsBomb Open Data</a></li>
+            <li><a href="data/numbers.json">numbers.json</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Code</h2>
+          <ul>
+            <li><a href="https://github.com/zkyasin/psg">github.com/zkyasin/psg</a></li>
+          </ul>
+        </div>
+      </div>
+      <a class="wordmark xl" href="./" aria-label="Studio J+1"><span>Studio</span><b>J+1</b></a>
+      <div class="site-foot-legal">
+        <p>Projet personnel d'analyse vidéo et data, sur données ouvertes.</p>
+        <p>Positions issues des photos 360 StatsBomb, joueurs filmés uniquement.</p>
+      </div>
     </div>
   </footer>
 
-  <script type="module" src="js/site.js"></script>
+  <script type="module" src="js/site.js?v=7"></script>
 </body>
 </html>
