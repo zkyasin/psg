@@ -1,5 +1,8 @@
 # Studio J+1
 
+**Voir le projet en ligne : https://zkyasin.github.io/psg/**
+([fiche J+1](https://zkyasin.github.io/psg/fiche.html) · [maquette 3D « Et si… ? »](https://zkyasin.github.io/psg/maquette.html))
+
 Projet personnel d'analyse vidéo et data sur données ouvertes : individualiser le travail d'un jeune milieu à partir
 d'un match. Le cas étudié est **PSG 4-2 Nantes (4 mars 2023)**, avec un suivi sur le match suivant (Brest 1-2 PSG,
 11 mars 2023). Le joueur est Warren Zaïre-Emery, 16 ans à la date du match.
